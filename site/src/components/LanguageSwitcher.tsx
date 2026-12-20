@@ -20,16 +20,32 @@ const LOCALES = [
  * Wrapper 21st.dev LanguageSwitcherPill sladěný s designem (plán kap. 6):
  * dráha rgba(255,255,255,.12) + 1px rgba(255,255,255,.3), bílý indikátor,
  * aktivní text #0a0a0a, popisky 11px/600/uppercase/.15em, výška 44 px.
+ *
+ * Přepnutí jazyka řeší src/scripts/lang-swap.ts (texty se vymění bez načtení stránky,
+ * scroll zůstane). Přepínač jen pošle `ts:switch-locale`; když ho nikdo nepřevezme,
+ * načte cílovou stránku klasicky – bez #kotvy, aby stránka neodskočila jinam.
  */
 export default function LanguageSwitcher({ current, hrefs, ariaLabel }: Props) {
   const [locale, setLocale] = React.useState<string>(current);
+  const currentRef = React.useRef<string>(current);
+
+  // Všechny přepínače (hlavička, lišta, menu) drží stejný jazyk.
+  React.useEffect(() => {
+    const onLocale = (e: Event) => {
+      const { code } = (e as CustomEvent<{ code: Code }>).detail;
+      currentRef.current = code;
+      setLocale(code);
+    };
+    document.addEventListener('ts:locale', onLocale);
+    return () => document.removeEventListener('ts:locale', onLocale);
+  }, []);
 
   const onLocaleChange = (code: string) => {
-    if (code === current) return;
+    if (code === currentRef.current) return;
     setLocale(code);
-    const target = hrefs[code as Code] + window.location.hash;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => window.location.assign(target), reduce ? 0 : 200);
+    const href = hrefs[code as Code];
+    const ev = new CustomEvent('ts:switch-locale', { detail: { code, href }, cancelable: true });
+    if (document.dispatchEvent(ev)) window.location.assign(href);
   };
 
   return (
