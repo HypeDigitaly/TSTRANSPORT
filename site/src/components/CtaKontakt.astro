@@ -1,0 +1,25 @@
+---
+/** CTA / Kontakt — 1:1 (obě stránky). Navíc: štítek jazyka podpory v DE/EN. */
+import Img from './Img.astro';
+import { ctaImg } from '@/data/images';
+import { company } from '@/data/site';
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+---
+<section id="kontakt" class="cta">
+  <Img src={ctaImg} alt={d.cta.alt} preset="full" class="abs-fill" reveal="bg" />
+  <div class="ovl" style="background:rgba(3,30,37,.52)"></div>
+  <div class="cta-content" data-reveal-children>
+    <div class="lbl">{d.cta.label}</div>
+    <a href={company.phoneTel} class:list={['cta-phone', { 'is-intl': locale !== 'cs' }]}>{d.phone.cta}</a>
+    <a href={`mailto:${company.email}`} class="cta-mail">{company.email}</a>
+    {d.supportLang && <div class="lbl support-tag">{d.supportLang}</div>}
+    <p>{d.cta.text}</p>
+    <div class="btn-row btn-row-c">
+      <a class="btn bw mw170" href={company.phoneTel}>{d.actions.call}</a>
+      <a class="btn bo mw170" href={`mailto:${company.email}`}>{d.actions.writeEmail}</a>
+    </div>
+  </div>
+</section>

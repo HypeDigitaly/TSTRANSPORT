@@ -1,0 +1,60 @@
+---
+/**
+ * Služby pod hero: „vrstvené karty“ (koncept 01). Logika: src/scripts/parallax.ts, část STACK.
+ *
+ * S JS (třída .is-live): sekce je vysoká, scéna přilepená. Vlevo nadpis a seznam služeb,
+ * vpravo karty s fotkou, které při scrollu přijíždějí zespodu a skládají se na sebe.
+ * Předchozí karty se zmenší, ztmavnou a vykukují nad novou. Aktivní služba v seznamu ztmavne.
+ *
+ * Bez JS, s prefers-reduced-motion a na nízkém okně: obyčejný sloupec karet (nadpis vlevo přilepený).
+ *
+ * Postupné zobrazování (motion.ts): balík karet vyjede zespodu, text každé karty dojede, až karta přijede do záběru.
+ * data-reveal je jen na balíku a na textu – ne na kartě a fotce, ty posouvá parallax (inline transform).
+ */
+import Aura from '@/components/Aura.astro';
+import Img from '@/components/Img.astro';
+import { homeServiceImg } from '@/data/images';
+import { company } from '@/data/site';
+import { path, t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+const svc = path('services', locale);
+const total = String(d.services.length).padStart(2, '0');
+const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<section id="sluzby" class="stk has-aura" data-stk aria-labelledby="sluzby-title">
+  <Aura sticky />
+  <div class="stk-stage" data-stk-stage>
+    <div class="stk-head" data-reveal-children>
+      <div class="lbl stk-lbl">{d.actions.ourServices}<span class="stk-count" aria-hidden="true"> · <span data-stk-count>01</span> / {total}</span></div>
+      <h2 id="sluzby-title" class="stk-title">{d.home.servicesStack.title}</h2>
+      <ol class="stk-list" aria-label={d.home.servicesStack.listAria}>
+        {d.services.map((s, i) => (
+          <li><a class:list={['stk-li', i === 0 && 'is-on']} href={`${svc}#${s.id}`} data-stk-go={i}><span class="lbl">{s.n}</span><span>{s.title}</span></a></li>
+        ))}
+      </ol>
+      <div><a class="btn bk stk-cta" href={company.phoneTel}>{d.actions.callNonstop}</a></div>
+    </div>
+
+    <div class="stk-deck" data-stk-deck data-reveal>
+      {d.services.map((s) => (
+        <article class="stk-card" data-stk-card aria-labelledby={`stk-${s.id}`}>
+          <div class="stk-img" data-stk-img>
+            <Img src={homeServiceImg[s.id as keyof typeof homeServiceImg]} alt={s.alt} preset="stack" class="abs-fill" />
+          </div>
+          <div class="stk-grad" aria-hidden="true"></div>
+          <div class="stk-shade" data-stk-shade aria-hidden="true"></div>
+          <div class="lbl stk-n">{d.home.serviceCounter} {s.n} / {total}</div>
+          <div class="stk-body" data-reveal>
+            <div>
+              <h3 id={`stk-${s.id}`}>{s.title}</h3>
+              <p>{s.line}</p>
+            </div>
+            <a class="stk-go" href={`${svc}#${s.id}`} aria-label={`${d.actions.moreAboutService}: ${s.title}`} set:html={arrow} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

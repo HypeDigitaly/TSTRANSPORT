@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StructuredData from '@/components/StructuredData.astro';
+import Hero from '@/components/sections/home/Hero.astro';
+import Statement from '@/components/sections/home/Statement.astro';
+import ServicesStack from '@/components/sections/home/ServicesStack.astro';
+import HowWeWork from '@/components/sections/home/HowWeWork.astro';
+import Features from '@/components/sections/home/Features.astro';
+import Reviews from '@/components/sections/home/Reviews.astro';
+import Faq from '@/components/Faq.astro';
+import CtaKontakt from '@/components/CtaKontakt.astro';
+import Footer from '@/components/Footer.astro';
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+---
+<BaseLayout locale={locale} route="home" title={d.meta.home.title} description={d.meta.home.description}>
+  <StructuredData slot="head" locale={locale} faq={d.home.faq} />
+  <main>
+  <Hero locale={locale} />
+  <ServicesStack locale={locale} />
+  <Statement locale={locale} />
+  <HowWeWork locale={locale} />
+  <Features locale={locale} />
+  <Reviews locale={locale} />
+  <Faq locale={locale} items={d.home.faq} group="home" />
+  <CtaKontakt locale={locale} />
+  </main>
+  <Footer locale={locale} page="home" />
+</BaseLayout>

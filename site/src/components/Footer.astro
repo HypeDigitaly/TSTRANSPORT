@@ -1,0 +1,35 @@
+---
+/** Patička — 1:1. Navíc: IČO a zápis v OR (§ 435 ZOK), štítek jazyka podpory. */
+import Logo from './Logo.astro';
+import { company } from '@/data/site';
+import { fill, t, type Locale } from '@/i18n/utils';
+import { navLinks, type PageKey } from '@/lib/nav';
+interface Props { locale: Locale; page: PageKey }
+const { locale, page } = Astro.props;
+const d = t(locale);
+const nav = navLinks(locale, page);
+const a = company.address;
+const year = 2026;
+---
+<footer class="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-top" data-reveal>
+      {page === 'home'
+        ? <Logo size={96} alt={d.logoAlt} class="ftr-logo" />
+        : <a href={nav.home} aria-label={nav.logoAria}><Logo size={96} alt={d.logoAlt} class="ftr-logo" /></a>}
+      <nav class="ftr-nav" aria-label={d.footer.footerNavAria}>
+        {nav.footer.map((l) => <a class="lbl navlink" href={l.href}>{l.label}</a>)}
+      </nav>
+    </div>
+    <div class="g4 grid4 ftr-grid" data-reveal-children>
+      <div class="ftr-col"><div class="lbl">{d.footer.hoursLabel}</div><div class="ftr-val">{d.footer.hours}</div></div>
+      <div class="ftr-col"><div class="lbl">{d.footer.seatLabel}</div><a href={company.mapUrl} class="ftr-val ftr-addr">{a.street}<br />{a.district ? `${a.district}, ` : ''}{a.postalCode} {a.city}</a></div>
+      <div class="ftr-col"><div class="lbl">{d.footer.phoneLabel}</div><a href={company.phoneTel} class="ftr-val">{d.phone.footer}</a>{d.supportLang && <span class="lbl" style="color:rgba(255,255,255,.72)">{d.supportLang}</span>}</div>
+      <div class="ftr-col"><div class="lbl">{d.footer.emailLabel}</div><a href={`mailto:${company.email}`} class="ftr-val">{company.email}</a></div>
+    </div>
+    <div class="ftr-bottom" data-reveal>
+      <span>© {year} {company.name} · {d.footer.rights}</span><span>{d.footer.claim}</span>
+      <span class="ftr-legal">{fill(d.footer.companyId, { ico: company.ico })} · {fill(d.footer.registry, { file: company.registryFile })}</span>
+    </div>
+  </div>
+</footer>

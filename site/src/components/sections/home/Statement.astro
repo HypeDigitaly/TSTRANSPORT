@@ -1,0 +1,24 @@
+---
+/**
+ * Statement + „Působíme i mezinárodně“ v jedné světlé sekci:
+ * krátký nadpis a text nahoře, pod ním rotující glóbus (cobe, React ostrůvek),
+ * jehož spodní polovina se rozplyne do pozadí.
+ * Glóbus se načte až při přiblížení k sekci (client:visible).
+ */
+import Aura from '@/components/Aura.astro';
+import { Globe } from '@/components/ui/globe';
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const d = t(Astro.props.locale).home.statement;
+---
+<section class="statement has-aura">
+  <Aura tone="strong" />
+  <div class="statement-head" data-reveal-children>
+    <div class="lbl">{d.label}</div>
+    <h2>{d.lead} <span>{d.rest}</span></h2>
+    <p>{d.text}</p>
+  </div>
+  <div class="statement-globe" aria-hidden="true">
+    <Globe client:visible className="max-w-none" />
+  </div>
+</section>

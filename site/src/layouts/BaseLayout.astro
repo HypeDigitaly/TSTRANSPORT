@@ -1,0 +1,36 @@
+---
+import '@/styles/global.css';
+import BaseHead from '@/components/BaseHead.astro';
+import Analytics from '@/components/Analytics.astro';
+import StickyHeader from '@/components/StickyHeader.astro';
+import MobileMenu from '@/components/MobileMenu.astro';
+import { t, type Locale, type RouteKey } from '@/i18n/utils';
+import type { PageKey } from '@/lib/nav';
+
+interface Props { locale: Locale; route: RouteKey; title: string; description: string; noindex?: boolean }
+const { locale, route, title, description, noindex } = Astro.props;
+const page = route as PageKey;
+---
+<!doctype html>
+<html lang={t(locale).htmlLang}>
+  <head>
+    <BaseHead locale={locale} route={route} title={title} description={description} noindex={noindex} />
+    <slot name="head" />
+    {/* Postupné zobrazování: skrýt prvky ještě před vykreslením. Pojistka: když se motion.ts do 3 s nespustí, ukázat vše. */}
+    <script is:inline>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('rv');setTimeout(function(){if(!window.__rv)d.classList.remove('rv')},3000)})(document.documentElement)</script>
+  </head>
+  <body>
+    <StickyHeader locale={locale} page={page} />
+    <div class="page">
+      <slot />
+    </div>
+    <MobileMenu locale={locale} page={page} />
+    <Analytics />
+    <script>
+      import '@/scripts/motion';
+      import '@/scripts/hover';
+      import '@/scripts/parallax';
+      import '@/scripts/aura';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+/** Kompaktní přilepená lišta (#031e25). Vysune se po odscrollování hero. Mimo design — schváleno plánem. */
+import Logo from './Logo.astro';
+import LanguageSwitcher from './LanguageSwitcher';
+import { t, type Locale } from '@/i18n/utils';
+import { navLinks, switcherHrefs, type PageKey } from '@/lib/nav';
+import { company } from '@/data/site';
+
+interface Props { locale: Locale; page: PageKey }
+const { locale, page } = Astro.props;
+const d = t(locale);
+const nav = navLinks(locale, page);
+---
+<div class="sbar" data-sticky inert aria-hidden="true">
+  <a href={nav.logoHref} aria-label={nav.logoAria}><Logo size={40} alt={d.logoAlt} class="sbar-logo" /></a>
+  <nav class="sbar-nav" aria-label={d.header.mainNavAria}>
+    {nav.main.map((l) => (
+      <a class="lbl navlink" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+  <div class="sbar-right">
+    <a class="lbl navlink sbar-phone" href={company.phoneTel}>{d.phone.header}</a>
+    <div class="lang-slot">
+      <LanguageSwitcher client:idle current={locale} hrefs={switcherHrefs(page)} ariaLabel={d.header.langSwitcherAria} />
+    </div>
+    <a class="btn bw" href={company.phoneTel}>{d.header.call}</a>
+    <button class="hamb" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label={d.header.menuOpen}><span></span><span></span></button>
+  </div>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky]');
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (bar && hero && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const show = !entry.isIntersecting;
+        bar.classList.toggle('is-visible', show);
+        bar.toggleAttribute('inert', !show);
+        bar.setAttribute('aria-hidden', String(!show));
+      },
+      { rootMargin: '-64px 0px 0px 0px', threshold: 0 },
+    );
+    io.observe(hero);
+  }
+</script>

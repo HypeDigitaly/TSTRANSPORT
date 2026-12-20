@@ -1,0 +1,10 @@
+---
+/** Původní logo T&S Transport. Výměna loga = změna jen tohoto souboru. */
+import { getImage } from 'astro:assets';
+import { logoImg } from '@/data/images';
+interface Props { size: number; alt: string; class?: string; eager?: boolean }
+const { size, alt, class: cls, eager = false } = Astro.props;
+const x1 = await getImage({ src: logoImg, width: size, format: 'webp' });
+const x2 = await getImage({ src: logoImg, width: size * 2, format: 'webp' });
+---
+<img src={x2.src} srcset={`${x1.src} 1x, ${x2.src} 2x`} alt={alt} width={size} height={size} class={cls} loading={eager ? 'eager' : 'lazy'} decoding="async" />

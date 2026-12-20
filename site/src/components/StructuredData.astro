@@ -1,0 +1,70 @@
+---
+/** JSON-LD: MovingCompany (vždy), FAQPage, BreadcrumbList. Recenze záměrně ne (self-serving). */
+import { getImage } from 'astro:assets';
+import { logoImg } from '@/data/images';
+import { company } from '@/data/site';
+import { path, t, type Locale } from '@/i18n/utils';
+
+interface Props { locale: Locale; faq?: { q: string; a: string }[]; breadcrumb?: { name: string; url: string }[] }
+const { locale, faq, breadcrumb } = Astro.props;
+const d = t(locale);
+const site = Astro.site ?? new URL(company.url);
+const abs = (p: string) => new URL(p, site).href;
+const logo = await getImage({ src: logoImg, width: 512, format: 'png' });
+const a = company.address;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'MovingCompany',
+  '@id': `${company.url}/#organization`,
+  name: company.name,
+  alternateName: company.brand,
+  url: abs(path('home', locale)),
+  logo: abs(logo.src),
+  image: abs(`/og/og-${locale}.jpg`),
+  description: d.schema.description,
+  telephone: company.phoneE164,
+  email: company.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: a.street,
+    addressLocality: a.city,
+    postalCode: a.postalCode,
+    addressCountry: a.country,
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Czech Republic' },
+    { '@type': 'Country', name: 'Germany' },
+    { '@type': 'Place', name: 'European Union' },
+  ],
+  knowsLanguage: ['cs', 'de', 'en'],
+  identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: company.ico },
+  vatID: company.dic,
+  foundingDate: String(company.foundingYear),
+};
+
+const graph: Record<string, unknown>[] = [org];
+if (faq?.length) {
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: d.htmlLang,
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+if (breadcrumb?.length) {
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumb.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: abs(b.url) })),
+  });
+}
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />

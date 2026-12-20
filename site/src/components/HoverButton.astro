@@ -1,0 +1,7 @@
+---
+/** Interactive Hover Button (.ihb) — 1:1 z designu. */
+import Arrow from './Arrow.astro';
+interface Props { href: string; label: string; class?: string; [key: string]: unknown }
+const { href, label, class: cls, ...rest } = Astro.props;
+---
+<a class:list={['ihb', cls]} href={href} {...rest}><span class="ihb-t">{label}</span><span class="ihb-h" aria-hidden="true"><span>{label}</span><Arrow /></span><span class="ihb-d" aria-hidden="true"></span></a>

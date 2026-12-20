@@ -1,0 +1,30 @@
+---
+/** Detail služby: obrázek 4:5 střídavě vlevo/vpravo, pozadí střídavě #e5e7eb / #fff. */
+import Img from '@/components/Img.astro';
+import { detailImg } from '@/data/images';
+import { company } from '@/data/site';
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+---
+{d.servicesPage.details.map((s, i) => {
+  const n = d.services[i].n;
+  const even = i % 2 === 1;
+  return (
+    <section id={s.id} class:list={['sd', even ? 'sd-white' : 'sd-bone']}>
+      <div class:list={['svc', { 'svc-rev': even }]}>
+        <div class="sd-img media" data-reveal><Img src={detailImg[s.id as keyof typeof detailImg]} alt={s.alt} preset="detail" class="media-fill" /></div>
+        <div class="sd-text" data-reveal-children>
+          <div class="lbl">{d.home.serviceCounter} {n} / 05</div>
+          <h2>{s.title}</h2>
+          {s.paragraphs.map((p) => <p>{p}</p>)}
+          <ul class="pts">
+            {s.points.map((pt) => <li><span class="lbl">{pt.k}</span><span>{pt.v}</span></li>)}
+          </ul>
+          <div class="btn-row"><a class="btn bk mw150" href={company.phoneTel}>{d.actions.call}</a><a class="btn bd mw150" href={`mailto:${company.email}`}>{d.actions.writeEmail}</a></div>
+        </div>
+      </div>
+    </section>
+  );
+})}

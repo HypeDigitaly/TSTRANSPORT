@@ -1,0 +1,41 @@
+---
+/** Responzivní obrázek (AVIF + WebP, srcset/sizes, vždy width/height). */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const PRESETS = {
+  full: { widths: [640, 960, 1280, 1600, 1920, 2560], sizes: '100vw' },
+  card3: { widths: [400, 600, 800, 1000], sizes: '(min-width: 1280px) 387px, (min-width: 761px) calc(50vw - 50px), calc(100vw - 40px)' },
+  card4: { widths: [320, 480, 640, 800], sizes: '(min-width: 1280px) 285px, (min-width: 761px) calc(50vw - 50px), calc(100vw - 40px)' },
+  detail: { widths: [480, 720, 960, 1200, 1440], sizes: '(min-width: 1200px) 520px, calc(100vw - 40px)' },
+  /** Karty služeb na Úvodu (ServicesStack): vpravo vedle seznamu, na menších šířkách přes celou šířku */
+  stack: { widths: [640, 960, 1280, 1600, 1920], sizes: '(min-width: 1024px) min(58vw, 860px), calc(100vw - 40px)' },
+} as const;
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  preset: keyof typeof PRESETS;
+  class?: string;
+  priority?: boolean;
+  /** Animace při scrollu (viz src/scripts/motion.ts), např. "bg" pro obrázek přes celou šířku. */
+  reveal?: string;
+}
+const { src, alt, preset, class: cls, priority = false, reveal } = Astro.props;
+const p = PRESETS[preset];
+const widths: number[] = p.widths.filter((w) => w <= src.width);
+if (!widths.includes(src.width) && src.width < p.widths[p.widths.length - 1]) widths.push(src.width);
+---
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="webp"
+  widths={widths}
+  sizes={p.sizes}
+  class={cls}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding={priority ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  data-reveal={reveal}
+/>

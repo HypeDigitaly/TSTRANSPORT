@@ -1,0 +1,35 @@
+{
+  "name": "tstransport-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node scripts/serve-dist.mjs",
+    "check": "astro check",
+    "astro": "astro",
+    "serve": "node scripts/serve-dist.mjs"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "^8.2.15",
+    "@astrojs/react": "^7.1.10",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "clsx": "^2.1.1",
+    "cobe": "^2.2.1",
+    "lenis": "^1.3.32",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}

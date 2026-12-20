@@ -1,0 +1,45 @@
+---
+import interLatin from '@/assets/fonts/inter-latin-wght-normal.woff2?url';
+import { getAlternates, LOCALES, t, type Locale, type RouteKey } from '@/i18n/utils';
+import { company } from '@/data/site';
+
+interface Props { locale: Locale; route: RouteKey; title: string; description: string; noindex?: boolean }
+const { locale, route, title, description, noindex = false } = Astro.props;
+const d = t(locale);
+const site = Astro.site ?? new URL(company.url);
+const canonical = new URL(Astro.url.pathname, site).href;
+const alternates = noindex ? [] : getAlternates(route, site);
+const ogImage = new URL(`/og/og-${locale}.jpg`, site).href;
+const ogAlt = LOCALES.filter((l) => l !== locale).map((l) => t(l).ogLocale);
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={company.brand} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={d.ogLocale} />
+{ogAlt.map((l) => <meta property="og:locale:alternate" content={l} />)}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={d.home.hero.title} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#031e25" />
+<meta name="format-detection" content="telephone=no" />

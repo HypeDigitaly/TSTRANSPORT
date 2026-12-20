@@ -1,0 +1,24 @@
+---
+import Aura from '@/components/Aura.astro';
+import Img from '@/components/Img.astro';
+import { stepsImg } from '@/data/images';
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const d = t(Astro.props.locale).home.steps;
+---
+<section id="postup" class="how has-aura">
+  <Aura />
+  <div class="wrap gap56">
+    <div data-reveal-children><div class="lbl sec-lbl14">{d.label}</div><h2 class="h2-48 mw640">{d.title}</h2></div>
+    <div class="g4 grid4 steps-g" data-reveal-children>
+      {d.items.map((st, i) => (
+        <article class="step">
+          <span class="step-n">{st.n}</span>
+          <div class="media"><Img src={stepsImg[i]} alt={st.alt} preset="card4" class="img-34" /></div>
+          <h3>{st.title}</h3>
+          <p>{st.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
