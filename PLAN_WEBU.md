@@ -128,7 +128,7 @@ TSTRANSPORT/
     tsconfig.json         paths "@/*" → "./src/*", jsx react-jsx
     .env.example          PUBLIC_CF_ANALYTICS_TOKEN=, (budoucí) RESEND_API_KEY=
     public/
-      video/              hero-e-720.{webm,mp4}, hero-e-540.{webm,mp4}
+      video/              hero-e2-1080.{webm,mp4}, hero-e2-720.{webm,mp4}, hero-e2-m.{webm,mp4} (výřez na výšku pro telefony)
       favicon.*, apple-touch-icon.png, og/og-{cs,de,en}.jpg (1200×630)
     netlify/functions/    prázdné (připraveno pro formulář)
     src/

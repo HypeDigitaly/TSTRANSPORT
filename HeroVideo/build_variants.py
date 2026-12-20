@@ -137,7 +137,7 @@ WEB_OUTPUTS = {
 }
 
 
-def build_web(name, T, shots, slug="e"):
+def build_web(name, T, shots, slug="e2"):  # při novém exportu zvýšit (cache /video/* = 1 rok)
     WEB.mkdir(parents=True, exist_ok=True)
     inputs, fc, _ = timeline(T, shots)
     master = OUT / f"hero_{name}_master.mkv"
