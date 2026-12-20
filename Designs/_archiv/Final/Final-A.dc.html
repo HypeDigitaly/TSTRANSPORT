@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>TS Transport — A · Galerie — Úvod</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e5e7eb}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.185em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;transition:background 120ms,color 120ms}
+.btn:hover{text-decoration:none}
+.bw{background:#ffffff;color:#0a0a0a;border:1px solid #ffffff}.bw:hover{background:transparent;color:#ffffff}
+.bo{background:transparent;color:#ffffff;border:1px solid #ffffff}.bo:hover{background:#ffffff;color:#0a0a0a}
+.faq{width:100%;background:none;border:0;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font:inherit;font-size:22px;font-weight:300;letter-spacing:-.012em;color:#0a0a0a;cursor:pointer;text-align:left}
+.sl{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-top:1px solid rgba(255,255,255,.3)}
+@media (max-width:760px){.navl{display:none!important}.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)!important}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</helmet>
+<div style="font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-feature-settings:'ss01','tnum';color:#0a0a0a;background:#e5e7eb;width:100%">
+
+<!-- HERO -->
+<section id="top" style="position:relative;height:880px;overflow:hidden;background:#031e25;color:#ffffff">
+<video ref="{{setVid}}" src="{{heroSrc}}" poster="{{heroPoster}}" preload="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+<div style="position:absolute;inset:0;background:rgba(3,30,37,.42)"></div>
+<button type="button" onClick="{{toggleVid}}" aria-pressed="{{vidOn}}" style="position:absolute;top:112px;right:40px;z-index:5;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:5px;border:1px solid rgba(255,255,255,.7);background:rgba(3,30,37,.55);color:#ffffff;font:inherit;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="{{vidIcon}}"/></svg>{{vidLabel}}</button>
+<header style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;gap:24px">
+<a href="#top" aria-label="TS Transport — úvod"><img src="/_blob/7e4067819fbece440579950ddd0b8d2b" alt="T&amp;S Transport s.r.o." style="width:56px;height:56px;display:block"></a>
+<nav class="navl" style="display:flex;gap:45px">
+<a class="lbl" href="#sluzby" style="font-size:12px;letter-spacing:.15em">Služby</a>
+<a class="lbl" href="#postup" style="font-size:12px;letter-spacing:.15em">Jak pracujeme</a>
+<a class="lbl" href="#faq" style="font-size:12px;letter-spacing:.15em">Dotazy</a>
+<a class="lbl" href="#kontakt" style="font-size:12px;letter-spacing:.15em">Kontakt</a>
+</nav>
+<div style="display:flex;align-items:center;gap:20px">
+<a class="lbl navl" href="tel:+420608764854" style="font-size:12px;letter-spacing:.15em">24/7 · 608 764 854</a>
+<a class="btn bw navl" href="#kontakt" style="min-height:40px">Kontaktujte nás</a>
+</div>
+</header>
+<div style="position:absolute;left:40px;right:40px;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:56px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:760px;flex:1 1 460px">
+<div class="lbl" style="display:flex;align-items:center;gap:10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Doprava bez hranic</div>
+<h1 style="margin:0;font-size:clamp(40px,4.6vw,64px);font-weight:300;line-height:1.06;letter-spacing:-.03em">Vaše zásilky v nejlepších rukou. Přesně, rychle, bezpečně.</h1>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+<a class="btn bw" href="tel:+420608764854" style="min-width:170px">Zavolat 24/7</a>
+<a class="btn bo" href="#sluzby" style="min-width:170px">Naše služby</a>
+</div>
+</div>
+<nav aria-label="Služby" class="navl" style="width:320px;display:flex;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.3)">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="5">
+<a class="sl lbl" href="#{{s.id}}"><span>{{s.title}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</sc-for>
+</nav>
+</div>
+</section>
+
+<!-- STATEMENT -->
+<section style="background:#e5e7eb;padding:180px 20px;text-align:center">
+<div class="lbl" style="margin-bottom:24px;color:#4b5563">Kompletní profesionální logistická služba</div>
+<p style="margin:0 auto;max-width:800px;font-size:clamp(28px,3.4vw,48px);font-weight:300;line-height:1.16;letter-spacing:-.021em">Rychlost a spolehlivost na prvním místě. <span style="color:#4b5563">Přizpůsobujeme se vašim potřebám a očekáváním.</span></p>
+</section>
+
+<!-- SERVICES full-bleed -->
+<div id="sluzby">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="5">
+<section id="{{s.id}}" style="position:relative;height:720px;overflow:hidden;color:#ffffff;background:#1d1d1e">
+<img src="{{s.img}}" alt="{{s.alt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:rgba(3,30,37,.34)"></div>
+<div class="lbl" style="position:absolute;top:40px;left:40px">Služba {{s.n}} / 05</div>
+<h2 style="position:absolute;top:84px;left:20px;right:20px;margin:0;text-align:center;font-size:clamp(56px,8.4vw,120px);font-weight:300;line-height:1;letter-spacing:-.043em">{{s.title}}</h2>
+<div style="position:absolute;left:20px;right:20px;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
+<p style="margin:0;font-size:18px;line-height:1.44;letter-spacing:-.01em;max-width:540px">{{s.line}}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+<a class="btn bw" href="tel:+420608764854" style="min-width:150px">Zavolat</a>
+<a class="btn bo" href="mailto:tstransport@post.cz" style="min-width:150px">Napsat e-mail</a>
+</div>
+</div>
+</section>
+</sc-for>
+</div>
+
+<!-- TRANSPORT MODES dark grid -->
+<section style="background:#031e25;color:#ffffff;padding:120px 40px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:64px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center">
+<div class="lbl" style="color:rgba(255,255,255,.72)">Způsoby přepravy</div>
+<h2 style="margin:0;font-size:32px;font-weight:300;line-height:1.3;letter-spacing:-.016em;max-width:600px">Pozemní, námořní a letecká přeprava – pro každou situaci ta nejefektivnější</h2>
+</div>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;row-gap:36px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="6">
+<article style="display:flex;flex-direction:column">
+<img src="{{m.img}}" alt="{{m.alt}}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:32px;display:block">
+<div style="padding:20px">
+<h3 style="margin:0 0 6px;font-size:22px;font-weight:400;letter-spacing:-.012em">{{m.title}}</h3>
+<p style="margin:0;font-size:16px;line-height:1.44;color:rgba(255,255,255,.78)">{{m.text}}</p>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- HOW WE WORK -->
+<section id="postup" style="background:#ffffff;padding:140px 40px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div><div class="lbl" style="margin-bottom:14px">Jak pracujeme</div><h2 style="margin:0;font-size:clamp(32px,3.4vw,48px);font-weight:300;line-height:1.16;letter-spacing:-.021em;max-width:640px">Čtyři kroky od telefonátu ke dveřím</h2></div>
+<div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<article style="display:flex;flex-direction:column;gap:18px;border-top:1px solid #0a0a0a;padding-top:18px">
+<span style="font-size:72px;font-weight:300;line-height:1;letter-spacing:-.043em">{{st.n}}</span>
+<img src="{{st.img}}" alt="{{st.alt}}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:32px;display:block">
+<h3 style="margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em">{{st.title}}</h3>
+<p style="margin:0;font-size:14px;line-height:1.44;color:#4b5563">{{st.text}}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- INTERNATIONAL -->
+<section style="position:relative;height:760px;overflow:hidden;background:#031e25;color:#ffffff">
+<img src="/_blob/0322d256ff0a46cb63010a3328303f26" alt="Země v noci z vesmíru se světly evropských měst" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:rgba(3,30,37,.35)"></div>
+<div style="position:absolute;left:20px;right:20px;top:110px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
+<div class="lbl">Pozemní · námořní · letecká přeprava</div>
+<h2 style="margin:0;font-size:clamp(48px,6.6vw,96px);font-weight:300;line-height:1;letter-spacing:-.04em">Působíme i mezinárodně</h2>
+<p style="margin:0;max-width:560px;font-size:18px;line-height:1.44;letter-spacing:-.01em;color:rgba(255,255,255,.88)">Jsme připraveni vám pomoci s přepravou a stěhováním, ať už se stěhujete po celém světě, nebo jen v rámci státu.</p>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section style="background:#031e25;color:#ffffff;padding:140px 40px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:64px">
+<h2 style="margin:0 auto;text-align:center;max-width:560px;font-size:32px;font-weight:300;line-height:1.3;letter-spacing:-.016em">Víc než doprava. Profesionální partner pro bezstarostnou spolupráci.</h2>
+<div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px">
+<sc-for list="{{feats}}" as="f" hint-placeholder-count="6">
+<article style="display:flex;flex-direction:column;gap:20px">
+<img src="{{f.img}}" alt="{{f.alt}}" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:32px;display:block">
+<div style="padding:0 20px">
+<h3 style="margin:0 0 8px;font-size:22px;font-weight:400;letter-spacing:-.012em">{{f.title}}</h3>
+<p style="margin:0;font-size:16px;line-height:1.44;color:rgba(255,255,255,.75)">{{f.text}}</p>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section style="background:#e5e7eb;padding:140px 40px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div style="max-width:720px">
+<div class="lbl" style="margin-bottom:16px;color:#4b5563">Recenze našich spokojených klientů</div>
+<h2 style="margin:0;font-size:32px;font-weight:300;line-height:1.3;letter-spacing:-.016em">Věříme v tvrdou práci a nešetříme úsilím. Majetek klientů přepravujeme bezpečně a s respektem.</h2>
+</div>
+<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+<figure style="margin:0;background:#ffffff;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:36px">
+<blockquote style="margin:0;font-size:22px;font-weight:300;line-height:1.36;letter-spacing:-.012em">„TS Transport překonal naše očekávání! Jsou rychlí, profesionální a velmi pozorní ke každému detailu. Stěhování bylo bez stresu a komunikace s týmem byla naprosto skvělá.“</blockquote>
+<figcaption class="lbl" style="color:#4b5563">Jan Novák · Praha</figcaption>
+</figure>
+<figure style="margin:0;background:#ffffff;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:36px">
+<blockquote style="margin:0;font-size:22px;font-weight:300;line-height:1.36;letter-spacing:-.012em">„Nemohu si představit lepší stěhovací zážitek! TS Transport nám pomohl s mezinárodním stěhováním. Šetrně zabalili a přepravili naše cennosti a zajistili hladký průběh celého procesu.“</blockquote>
+<figcaption class="lbl" style="color:#4b5563">Lukas Müller · Leipzig</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:#ffffff;padding:140px 40px">
+<div style="max-width:1200px;margin:0 auto;display:flex;gap:64px;flex-wrap:wrap">
+<div style="flex:1 1 300px">
+<div class="lbl" style="margin-bottom:16px">Často kladené dotazy</div>
+<h2 style="margin:0;font-size:clamp(32px,3.4vw,48px);font-weight:300;line-height:1.16;letter-spacing:-.021em">Na co se nás ptáte</h2>
+</div>
+<div style="flex:999 1 560px;min-width:0;border-top:1px solid #e5e7eb">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+<div style="border-bottom:1px solid #e5e7eb">
+<button class="faq" aria-expanded="{{f.open}}" onClick="{{f.toggle}}"><span>{{f.q}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.25" aria-hidden="true"><path d="M5 12h14"/><path d="{{f.icon}}"/></svg></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0 0 28px;max-width:640px;font-size:16px;line-height:1.44;color:#374151">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CTA / KONTAKT -->
+<section id="kontakt" style="position:relative;height:860px;overflow:hidden;color:#ffffff;background:#031e25">
+<img src="/_blob/070b1a63f523126e58315e87fafa3266" alt="Kamion na dálnici za soumraku" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:rgba(3,30,37,.52)"></div>
+<div style="position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+<div class="lbl">Volejte 24/7</div>
+<a href="tel:+420608764854" style="font-size:clamp(56px,9.7vw,140px);font-weight:300;line-height:1;letter-spacing:-.043em">608 764 854</a>
+<a href="mailto:tstransport@post.cz" style="font-size:clamp(24px,2.6vw,36px);font-weight:300;line-height:1.2;letter-spacing:-.016em">tstransport@post.cz</a>
+<p style="margin:6px 0 0;font-size:18px;line-height:1.44;max-width:520px;color:rgba(255,255,255,.88)">Pro přesnou nabídku nás kontaktujte s detaily vašeho stěhování nebo zásilky.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+<a class="btn bw" href="tel:+420608764854" style="min-width:170px">Zavolat</a>
+<a class="btn bo" href="mailto:tstransport@post.cz" style="min-width:170px">Napsat e-mail</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER with contacts -->
+<footer style="background:#031e25;color:#ffffff;padding:80px 40px 40px">
+<div style="max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:64px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:36px;flex-wrap:wrap">
+<img src="/_blob/7e4067819fbece440579950ddd0b8d2b" alt="T&amp;S Transport s.r.o." style="width:96px;height:96px">
+<nav style="display:flex;gap:20px 36px;flex-wrap:wrap">
+<a class="lbl" href="#top" style="font-size:12px;letter-spacing:.15em">Úvod</a>
+<a class="lbl" href="#sluzby" style="font-size:12px;letter-spacing:.15em">Služby</a>
+<a class="lbl" href="#postup" style="font-size:12px;letter-spacing:.15em">Jak pracujeme</a>
+<a class="lbl" href="#faq" style="font-size:12px;letter-spacing:.15em">Dotazy</a>
+</nav>
+</div>
+<div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+<div style="border-top:1px solid rgba(255,255,255,.3);padding-top:18px;display:flex;flex-direction:column;gap:12px"><div class="lbl" style="color:rgba(255,255,255,.72)">Otevírací doba</div><div style="font-size:22px;font-weight:300;letter-spacing:-.012em">Nonstop 24/7</div></div>
+<div style="border-top:1px solid rgba(255,255,255,.3);padding-top:18px;display:flex;flex-direction:column;gap:12px"><div class="lbl" style="color:rgba(255,255,255,.72)">Sídlo firmy</div><a href="https://maps.google.com/?q=Doubravsk%C3%A1%201615%2F28%2C%20415%2001%20Teplice" style="font-size:22px;font-weight:300;line-height:1.3;letter-spacing:-.012em">Doubravská 1615/28<br>Trnovany, 415 01 Teplice</a></div>
+<div style="border-top:1px solid rgba(255,255,255,.3);padding-top:18px;display:flex;flex-direction:column;gap:12px"><div class="lbl" style="color:rgba(255,255,255,.72)">Telefon</div><a href="tel:+420608764854" style="font-size:22px;font-weight:300;letter-spacing:-.012em">+420 608 764 854</a></div>
+<div style="border-top:1px solid rgba(255,255,255,.3);padding-top:18px;display:flex;flex-direction:column;gap:12px"><div class="lbl" style="color:rgba(255,255,255,.72)">E-mail</div><a href="mailto:tstransport@post.cz" style="font-size:22px;font-weight:300;letter-spacing:-.012em">tstransport@post.cz</a></div>
+</div>
+<div style="padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.7)">
+<span>© 2026 T&amp;S Transport s.r.o. · Všechna práva vyhrazena</span><span>Vaše zásilky v nejlepších rukou</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"heroVideo":{"editor":"enum","options":["A · Vesmír ke dveřím","B · Rychlý sled","C2 · Noc s lidmi","D · Ranní směna","E · Denní provoz"],"default":"E · Denní provoz"},"autoplay":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":12600}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { vplay: !!p.autoplay, open: 0 }; this.vid = null;
+    this.setVid = (el) => { this.vid = el; this.play(); }; }
+  play(){ const v=this.vid; if(!v) return; v.muted=true; v.loop=true; v.playsInline=true;
+    const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const want = this.state.vplay && (!rm || this.userPlay); if(!want){ if(!v.paused) v.pause(); } else if(v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } }
+  componentDidUpdate(pp){ if(pp && pp.autoplay !== this.props.autoplay){ this.setState({ vplay: !!this.props.autoplay }); } this.play(); }
+  renderVals() {
+    const V = {
+      'A · Vesmír ke dveřím':['273d1135f4758fbf940e54b8ba9bd4ed','43a110b768bb77b3e7c7a53c55a4e301'],
+      'B · Rychlý sled':['1cf820ab73f004896f5b2333dcc9279c','41cc3c8c9e045357430f7e9206c51bd0'],
+      'C2 · Noc s lidmi':['4381461d594f6d85df4fad4b7d06aa44','075420feb218f99c1425d846cf89124a'],
+      'D · Ranní směna':['5e2d4e95b9e8197281577ec85302222f','c8e4713f10b7947a8f1bcbbc523a1f74'],
+      'E · Denní provoz':['d578f4b16e7116914727001a43a2d0a7','cca5f8a64e986dd5a897133e17540150'] };
+    const hv = V[this.props.heroVideo ?? 'E · Denní provoz'] || V['E · Denní provoz'];
+    const B = (id) => '/_blob/' + id;
+    const faqsRaw = [
+      ['Kolik stojí přeprava / stěhování?','Cena závisí na vzdálenosti, množství a velikosti přepravovaných položek a dalších faktorech. Pro přesnou nabídku nás kontaktujte s detaily vašeho stěhování.'],
+      ['Jaký užíváte systém přepravy?','Kombinaci pozemní, námořní a letecké přepravy. Volba závisí na vašich potřebách, termínech a destinaci.'],
+      ['Nabízíte také balicí služby?','Ano. Náš tým pečlivě zabalí vaše věci a zabezpečí je tak, aby byly během stěhování chráněny.'],
+      ['Za jak dlouho mi dorazí balíček?','Záleží na vzdálenosti a zvolené službě. Většinou však doručujeme do 1–2 pracovních dnů.'],
+      ['Máte i vlastní vozový park?','Ano – nákladní vozy i speciální vozidla, pravidelně kontrolovaná a udržovaná pro bezpečnou a spolehlivou přepravu.'] ];
+    return {
+      setVid: this.setVid, vidOn: this.state.vplay ? 'true' : 'false', vidLabel: this.state.vplay ? 'Pozastavit video' : 'Přehrát video', vidIcon: this.state.vplay ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z', toggleVid: () => { this.userPlay = true; this.setState({ vplay: !this.state.vplay }); }, heroSrc: B(hv[0]), heroPoster: B(hv[1]),
+      services: [
+        { id:'preprava', n:'01', title:'Přeprava a doručování', line:'Lokální i mezinárodní přeprava zásilek. Většinou doručujeme do 1–2 pracovních dnů.', img:B('13f7d64da513f86b71fd1d0b8e874160'), alt:'Bílá dodávka na silnici v krajině' },
+        { id:'stehovani', n:'02', title:'Stěhování', line:'Domácnosti, firmy i kanceláře – od pečlivého zabalení až po přepravu na nové místo.', img:B('cf56670d6535cb1fe26cf0b64f032573'), alt:'Stěhováci nesou pohovku do bytu' },
+        { id:'baleni', n:'03', title:'Balení a rozbalování', line:'Vaše věci pečlivě zabalíme a zabezpečíme, aby byly během přepravy chráněny – a na místě je i rozbalíme.', img:B('b5a033c1422a09a7672afcd593c102a2'), alt:'Stěhováci balí vybavení kanceláře' },
+        { id:'skladovani', n:'04', title:'Skladování a logistika', line:'Krátkodobé i dlouhodobé skladování s moderním zabezpečením, kompletace a příprava zásilek.', img:B('0ded59a71bf0eba960d3a016ce5ee21b'), alt:'Moderní sklad s vysokými regály' },
+        { id:'vozidla', n:'05', title:'Import / export vozidel', line:'Od osobních vozů po těžké nákladní – celní předpisy i lodní dopravu vyřídíme za vás.', img:B('f5c4cd9af91a345716c86af716b64459'), alt:'Auta najíždějí na loď v přístavu' } ],
+      modes: [
+        { title:'Letecky', text:'Rychlé doručení časově citlivých zásilek do téměř každého koutu světa.', img:B('b2fcefc46ea628adafaf231b53b3c9e5'), alt:'Nakládka nákladního letadla' },
+        { title:'Po moři', text:'Ekonomické řešení pro velké objemy zásilek.', img:B('abc5481e9c9b2c2e958ee4fec772f781'), alt:'Kontejnerová loď z výšky' },
+        { title:'Kamionem', text:'Ideální pro kratší vzdálenosti a nižší náklady.', img:B('49e576ed0eeaa87c44704ec132b570af'), alt:'Kamion na lesní silnici z výšky' },
+        { title:'Vlakem', text:'Železniční přeprava nákladu – spolehlivě a úsporně.', img:B('fc6ec8370a39d9102adad523c45b9ea8'), alt:'Nákladní vlak na viaduktu' },
+        { title:'Expres balíky', text:'Od dveří ke dveřím, většinou do 1–2 pracovních dnů.', img:B('6d554196d71d1af9293176d30e937d8b'), alt:'Kurýr předává balík u dveří' },
+        { title:'Balení', text:'Balení a rozbalování vašich cenností s pečlivostí.', img:B('d8707420ef456f0a9074a57b0c1abec2'), alt:'Balení křehkých věcí do krabice' } ],
+      steps: [
+        { n:'01', title:'Kontakt zákazníkem', text:'Spojte se s námi a zjistěte, jak vám můžeme pomoci.', img:B('78187dd88b6d43e81429d2b4a96713bd'), alt:'Dispečer s headsetem' },
+        { n:'02', title:'Rezervace přepravy', text:'Jednoduché a rychlé rezervace, přesně na míru vašim potřebám.', img:B('c1a80012930782991f4828f0bda3da77'), alt:'Koordinátor s tabletem u kamionu' },
+        { n:'03', title:'Zabalení', text:'Profesionální balení vašich cenností s pečlivostí, kterou si zaslouží.', img:B('ffdccc56c20d2dbd13b1aba788df6fff'), alt:'Tým balí krabice' },
+        { n:'04', title:'Přeprava / Doručení', text:'Bezpečně a efektivně – od dveří ke dveřím.', img:B('8ee3ed3a96c314c1ab32e9ff556be654'), alt:'Předání krabice rodině u domu' } ],
+      feats: [
+        { title:'Vlastní vozový park', text:'Nákladní vozy a speciální vozidla, pravidelně kontrolovaná a udržovaná.', img:B('ea607861be9271ff4be1bd0b3ba3466e'), alt:'Řada bílých dodávek a kamionů na dvoře' },
+        { title:'Sledování zásilek', text:'Moderní sledování zásilek a inovativní technologie.', img:B('b77bc8785cb2e48faae54f75bb6dbb5f'), alt:'Skenování balíku na pásu' },
+        { title:'Pojištění a péče', text:'Pojištění pro případné škody či ztráty, abyste měli klid.', img:B('c0a7f7c2b50d6b908cceb3e0c01c270e'), alt:'Upevnění zabalené matrace v dodávce' },
+        { title:'Ekologie', text:'Dbáme na ekologickou udržitelnost a šetrná řešení.', img:B('4bc314f6177dc04e118d84fb37511419'), alt:'Elektrická dodávka u nabíječky' },
+        { title:'Nonstop 24/7', text:'Jsme k zastižení ve dne i v noci – zavolejte kdykoli.', img:B('4599e31d3146e0c1d75f1d2a20214469'), alt:'Usměvavý řidič v kabině dodávky' },
+        { title:'Individuální přístup', text:'Každé zakázce přizpůsobíme řešení – pro firmy i domácnosti.', img:B('1f3128d94d9f0238661a0d2eab715af1'), alt:'Podání ruky ve skladu' } ],
+      faqs: faqsRaw.map(([q,a],i)=>{ const open=this.state.open===i; return { q, a, open, icon: open ? 'M12 12h0' : 'M12 5v14', toggle: ()=>this.setState({ open: open ? -1 : i }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

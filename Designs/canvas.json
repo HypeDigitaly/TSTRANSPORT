@@ -1,0 +1,46 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T10:00:00Z"
+ },
+ "title": "TS Transport — finální design webu",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 12600,
+   "title": "TS Transport — Úvodní stránka (finální)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sluzby.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 8800,
+   "title": "TS Transport — Služby (podstránka)",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Sluzby.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -320,
+   "text": "TS Transport — finální web: Úvod + Služby",
+   "kind": "title1",
+   "maxW": 2960
+  }
+ },
+ "designSystems": []
+}

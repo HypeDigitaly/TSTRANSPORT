@@ -1,0 +1,62 @@
+[
+  {
+    "id": "A02",
+    "model": "google/gemini-nano-banana-3",
+    "color": "light",
+    "name": "Horizon & road monogram",
+    "brief": "Symbol above, text below. Symbol: a thin open circle (about 300 degrees, gap at top right) containing a monogram: the letter T drawn as a straight horizon line with a vertical stem, and the letter S drawn as a road curving from the foreground toward the horizon. Below the symbol: 'TS TRANSPORT' in small uppercase with very wide letter spacing.",
+    "prompt": "Professional flat vector logo design for 'TS Transport', a premium Czech transport and logistics company (road, sea and air freight, express delivery, relocation, vehicle import/export). Visual language: quiet, engineering-precise, industrial minimalism, like the identity of a premium electric vehicle maker. Typography: geometric grotesk sans-serif in LIGHT weight (thin monoline strokes, like Inter Light or Soehne Leicht), wide/extended proportions, open round forms, tight letter spacing on the main wordmark; any secondary small label in uppercase with very wide letter spacing. Any symbol uses exactly the same thin uniform stroke weight as the letters and is built from pure geometry (circles, arcs, straight lines). Speed is expressed only through geometry: forward slant, tapering lines, open curves, trajectories. Strictly monochrome, single flat color, no gradients, no shadows, no glow, no 3D, no textures, no bevels, no mockup, no extra text, no slogan unless specified. Logo centered on a plain flat background with generous empty margin around it (at least 30% of the canvas). Spell the text exactly as given.\n\nConcept: Symbol above, text below. Symbol: a thin open circle (about 300 degrees, gap at top right) containing a monogram: the letter T drawn as a straight horizon line with a vertical stem, and the letter S drawn as a road curving from the foreground toward the horizon. Below the symbol: 'TS TRANSPORT' in small uppercase with very wide letter spacing.\n\nLogo color near-black #0a0a0a on a pure white #ffffff background.",
+    "file": "A02_horizon-and-road-monogram.png",
+    "cost": 0.03822
+  },
+  {
+    "id": "A08",
+    "model": "google/gemini-nano-banana-3",
+    "color": "light",
+    "name": "Minimal rocket",
+    "brief": "Horizontal lockup. Symbol on the left: an ultra-minimal rocket drawn as a slim elongated outline tilted 45 degrees up-right with a pointed nose, two tiny fins, and two short hairline exhaust lines trailing behind. To the right: wordmark 'ts transport' lowercase, thin extended sans.",
+    "prompt": "Professional flat vector logo design for 'TS Transport', a premium Czech transport and logistics company (road, sea and air freight, express delivery, relocation, vehicle import/export). Visual language: quiet, engineering-precise, industrial minimalism, like the identity of a premium electric vehicle maker. Typography: geometric grotesk sans-serif in LIGHT weight (thin monoline strokes, like Inter Light or Soehne Leicht), wide/extended proportions, open round forms, tight letter spacing on the main wordmark; any secondary small label in uppercase with very wide letter spacing. Any symbol uses exactly the same thin uniform stroke weight as the letters and is built from pure geometry (circles, arcs, straight lines). Speed is expressed only through geometry: forward slant, tapering lines, open curves, trajectories. Strictly monochrome, single flat color, no gradients, no shadows, no glow, no 3D, no textures, no bevels, no mockup, no extra text, no slogan unless specified. Logo centered on a plain flat background with generous empty margin around it (at least 30% of the canvas). Spell the text exactly as given.\n\nConcept: Horizontal lockup. Symbol on the left: an ultra-minimal rocket drawn as a slim elongated outline tilted 45 degrees up-right with a pointed nose, two tiny fins, and two short hairline exhaust lines trailing behind. To the right: wordmark 'ts transport' lowercase, thin extended sans.\n\nLogo color near-black #0a0a0a on a pure white #ffffff background.",
+    "file": "A08_minimal-rocket.png",
+    "cost": 0.0379425
+  },
+  {
+    "id": "A10",
+    "model": "google/gemini-nano-banana-3",
+    "color": "bone",
+    "name": "Continuous TS ligature",
+    "brief": "Stacked lockup. Symbol on top: a 'TS' ligature drawn as ONE continuous thin line: the crossbar of the T flows directly into the top stroke of the S, and the S ends in a long horizontal stroke pointing forward. Below: 'TS TRANSPORT' in uppercase with very wide letter spacing, thin weight.",
+    "prompt": "Professional flat vector logo design for 'TS Transport', a premium Czech transport and logistics company (road, sea and air freight, express delivery, relocation, vehicle import/export). Visual language: quiet, engineering-precise, industrial minimalism, like the identity of a premium electric vehicle maker. Typography: geometric grotesk sans-serif in LIGHT weight (thin monoline strokes, like Inter Light or Soehne Leicht), wide/extended proportions, open round forms, tight letter spacing on the main wordmark; any secondary small label in uppercase with very wide letter spacing. Any symbol uses exactly the same thin uniform stroke weight as the letters and is built from pure geometry (circles, arcs, straight lines). Speed is expressed only through geometry: forward slant, tapering lines, open curves, trajectories. Strictly monochrome, single flat color, no gradients, no shadows, no glow, no 3D, no textures, no bevels, no mockup, no extra text, no slogan unless specified. Logo centered on a plain flat background with generous empty margin around it (at least 30% of the canvas). Spell the text exactly as given.\n\nConcept: Stacked lockup. Symbol on top: a 'TS' ligature drawn as ONE continuous thin line: the crossbar of the T flows directly into the top stroke of the S, and the S ends in a long horizontal stroke pointing forward. Below: 'TS TRANSPORT' in uppercase with very wide letter spacing, thin weight.\n\nLogo color deep teal-navy #031e25 on a light warm gray #e5e7eb background.",
+    "file": "A10_continuous-ts-ligature.png",
+    "cost": 0.0376125
+  },
+  {
+    "id": "B03",
+    "model": "meta/muse-image-2",
+    "color": "slate",
+    "name": "Line truck",
+    "brief": "Horizontal lockup. Symbol on the left: an extremely reduced side-view truck made of one thin continuous outline (a cab and a long box trailer, two small circles as wheels), with three short horizontal speed lines trailing behind it. To the right: wordmark 'ts transport' lowercase, thin extended sans.",
+    "prompt": "Professional flat vector logo design for 'TS Transport', a premium Czech transport and logistics company (road, sea and air freight, express delivery, relocation, vehicle import/export). Visual language: quiet, engineering-precise, industrial minimalism, like the identity of a premium electric vehicle maker. Typography: geometric grotesk sans-serif in LIGHT weight (thin monoline strokes, like Inter Light or Soehne Leicht), wide/extended proportions, open round forms, tight letter spacing on the main wordmark; any secondary small label in uppercase with very wide letter spacing. Any symbol uses exactly the same thin uniform stroke weight as the letters and is built from pure geometry (circles, arcs, straight lines). Speed is expressed only through geometry: forward slant, tapering lines, open curves, trajectories. Strictly monochrome, single flat color, no gradients, no shadows, no glow, no 3D, no textures, no bevels, no mockup, no extra text, no slogan unless specified. Logo centered on a plain flat background with generous empty margin around it (at least 30% of the canvas). Spell the text exactly as given.\n\nConcept: Horizontal lockup. Symbol on the left: an extremely reduced side-view truck made of one thin continuous outline (a cab and a long box trailer, two small circles as wheels), with three short horizontal speed lines trailing behind it. To the right: wordmark 'ts transport' lowercase, thin extended sans.\n\nLogo color pure white #ffffff on a near-black charcoal #1d1d1e background.",
+    "file": "B03_line-truck.png",
+    "cost": 0.01
+  },
+  {
+    "id": "B06",
+    "model": "meta/muse-image-2",
+    "color": "light",
+    "name": "Parcel arrow",
+    "brief": "Horizontal lockup. Symbol on the left: an isometric cube (parcel / shipping box) drawn in thin outline lines, with a thin forward arrow cut into its front face. To the right: wordmark 'ts transport' lowercase, thin extended sans. The ONLY text in the image is 'ts transport' - no 'logistics', no tagline, no second line of text.",
+    "prompt": "Professional flat vector logo design for 'TS Transport', a premium Czech transport and logistics company (road, sea and air freight, express delivery, relocation, vehicle import/export). Visual language: quiet, engineering-precise, industrial minimalism, like the identity of a premium electric vehicle maker. Typography: geometric grotesk sans-serif in LIGHT weight (thin monoline strokes, like Inter Light or Soehne Leicht), wide/extended proportions, open round forms, tight letter spacing on the main wordmark; any secondary small label in uppercase with very wide letter spacing. Any symbol uses exactly the same thin uniform stroke weight as the letters and is built from pure geometry (circles, arcs, straight lines). Speed is expressed only through geometry: forward slant, tapering lines, open curves, trajectories. Strictly monochrome, single flat color, no gradients, no shadows, no glow, no 3D, no textures, no bevels, no mockup, no extra text, no slogan unless specified. Logo centered on a plain flat background with generous empty margin around it (at least 30% of the canvas). Spell the text exactly as given.\n\nConcept: Horizontal lockup. Symbol on the left: an isometric cube (parcel / shipping box) drawn in thin outline lines, with a thin forward arrow cut into its front face. To the right: wordmark 'ts transport' lowercase, thin extended sans. The ONLY text in the image is 'ts transport' - no 'logistics', no tagline, no second line of text.\n\nLogo color near-black #0a0a0a on a pure white #ffffff background.",
+    "file": "B06_parcel-arrow.png",
+    "cost": 0.01
+  },
+  {
+    "id": "B08",
+    "model": "meta/muse-image-2",
+    "color": "dark",
+    "name": "Orbit globe",
+    "brief": "Horizontal lockup. Symbol on the left: a thin circle (globe) with one tilted elliptical orbit ring around it and a small solid dot on the orbit, like a satellite or aircraft circling the world. To the right: wordmark 'ts transport' lowercase, thin extended sans.",
+    "prompt": "Professional flat vector logo design for 'TS Transport', a premium Czech transport and logistics company (road, sea and air freight, express delivery, relocation, vehicle import/export). Visual language: quiet, engineering-precise, industrial minimalism, like the identity of a premium electric vehicle maker. Typography: geometric grotesk sans-serif in LIGHT weight (thin monoline strokes, like Inter Light or Soehne Leicht), wide/extended proportions, open round forms, tight letter spacing on the main wordmark; any secondary small label in uppercase with very wide letter spacing. Any symbol uses exactly the same thin uniform stroke weight as the letters and is built from pure geometry (circles, arcs, straight lines). Speed is expressed only through geometry: forward slant, tapering lines, open curves, trajectories. Strictly monochrome, single flat color, no gradients, no shadows, no glow, no 3D, no textures, no bevels, no mockup, no extra text, no slogan unless specified. Logo centered on a plain flat background with generous empty margin around it (at least 30% of the canvas). Spell the text exactly as given.\n\nConcept: Horizontal lockup. Symbol on the left: a thin circle (globe) with one tilted elliptical orbit ring around it and a small solid dot on the orbit, like a satellite or aircraft circling the world. To the right: wordmark 'ts transport' lowercase, thin extended sans.\n\nLogo color pure white #ffffff on a very dark teal-navy #031e25 background.",
+    "file": "B08_orbit-globe.png",
+    "cost": 0.01
+  }
+]

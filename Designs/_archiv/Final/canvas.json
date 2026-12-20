@@ -1,0 +1,46 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T11:30:00Z"
+ },
+ "title": "TS Transport — finální designy",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 12600,
+   "title": "A · Galerie — finální úvodní stránka",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Final-B.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 9600,
+   "title": "B · Kontakt na dosah — finální úvodní stránka",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Final-B.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -320,
+   "text": "TS Transport — 2 finální designy (styl varianty 1)",
+   "kind": "title1",
+   "maxW": 2960
+  }
+ },
+ "designSystems": []
+}

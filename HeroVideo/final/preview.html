@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS Transport – náhled hero videí</title>
+<style>
+  :root { --ink:#0a0a0a; --paper:#ffffff; --line:#e5e7eb; --deep:#031e25; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--ink); color:var(--paper);
+         font-family:"Soehne","Inter",system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .hero { position:relative; height:100vh; min-height:560px; overflow:hidden;
+          border-bottom:1px solid #1d1d1e; }
+  .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero .shade { position:absolute; inset:0;
+                 background:linear-gradient(180deg, rgba(3,30,37,.55) 0%, rgba(3,30,37,.45) 45%, rgba(10,10,10,.8) 100%); }
+  .hero .content { position:relative; z-index:2; height:100%; display:flex; flex-direction:column;
+                   justify-content:center; padding:0 8vw; max-width:1200px; }
+  .tag { font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.7; margin-bottom:24px; }
+  h1 { font-weight:300; font-size:clamp(40px,6.4vw,96px); line-height:1.02; letter-spacing:-.02em; }
+  p { font-weight:300; font-size:clamp(16px,1.4vw,20px); opacity:.8; margin-top:24px; max-width:560px; line-height:1.5; }
+  .cta { margin-top:40px; display:flex; gap:12px; }
+  .btn { border:1px solid var(--paper); padding:14px 26px; font-size:14px; color:var(--paper);
+         text-decoration:none; border-radius:999px; }
+  .btn.solid { background:var(--paper); color:var(--ink); }
+  .label { position:absolute; right:24px; bottom:20px; z-index:3; font-size:12px; opacity:.6; letter-spacing:.06em; }
+  .toggle { position:fixed; top:16px; right:16px; z-index:10; font:12px system-ui; background:rgba(0,0,0,.6);
+            color:#fff; border:1px solid #444; padding:8px 12px; border-radius:999px; cursor:pointer; }
+  body.raw .shade, body.raw .content { display:none; }
+</style>
+</head>
+<body>
+<button class="toggle" onclick="document.body.classList.toggle('raw')">Překryv a text zap/vyp</button>
+
+<section class="hero">
+  <video autoplay muted loop playsinline poster="hero_C2_noc-s-lidmi_poster.jpg">
+    <source src="hero_C2_noc-s-lidmi.webm" type="video/webm">
+    <source src="hero_C2_noc-s-lidmi.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag">TS Transport · Doprava bez hranic</div>
+    <h1>Rychlost a spolehlivost<br>na prvním místě.</h1>
+    <p>Pozemní, železniční, námořní i letecká přeprava. Stěhování, skladování a import vozidel – od dveří ke dveřím.</p>
+    <div class="cta"><a class="btn solid" href="#">Poptat přepravu</a><a class="btn" href="#">Volejte 24/7</a></div>
+  </div>
+  <div class="label">C2 · Noc s lidmi – rozšířená varianta C (21,5 s)</div>
+</section>
+
+<section class="hero">
+  <video autoplay muted loop playsinline poster="hero_D_ranni-smena_poster.jpg">
+    <source src="hero_D_ranni-smena.webm" type="video/webm">
+    <source src="hero_D_ranni-smena.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag">TS Transport · Doprava bez hranic</div>
+    <h1>Rychlost a spolehlivost<br>na prvním místě.</h1>
+    <p>Pozemní, železniční, námořní i letecká přeprava. Stěhování, skladování a import vozidel – od dveří ke dveřím.</p>
+    <div class="cta"><a class="btn solid" href="#">Poptat přepravu</a><a class="btn" href="#">Volejte 24/7</a></div>
+  </div>
+  <div class="label">D · Ranní směna – úsvit, nové záběry (23,1 s)</div>
+</section>
+
+<section class="hero">
+  <video autoplay muted loop playsinline poster="hero_E_denni-provoz_poster.jpg">
+    <source src="hero_E_denni-provoz.webm" type="video/webm">
+    <source src="hero_E_denni-provoz.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag">TS Transport · Doprava bez hranic</div>
+    <h1>Rychlost a spolehlivost<br>na prvním místě.</h1>
+    <p>Pozemní, železniční, námořní i letecká přeprava. Stěhování, skladování a import vozidel – od dveří ke dveřím.</p>
+    <div class="cta"><a class="btn solid" href="#">Poptat přepravu</a><a class="btn" href="#">Volejte 24/7</a></div>
+  </div>
+  <div class="label">E · Denní provoz – den, nejblíž inspiraci (24,1 s)</div>
+</section>
+
+<section class="hero">
+  <video autoplay muted loop playsinline poster="hero_C_premium-mix_poster.jpg">
+    <source src="hero_C_premium-mix.webm" type="video/webm">
+    <source src="hero_C_premium-mix.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="tag">TS Transport · Doprava bez hranic</div>
+    <h1>Rychlost a spolehlivost<br>na prvním místě.</h1>
+    <p>Pozemní, železniční, námořní i letecká přeprava. Stěhování, skladování a import vozidel – od dveří ke dveřím.</p>
+    <div class="cta"><a class="btn solid" href="#">Poptat přepravu</a><a class="btn" href="#">Volejte 24/7</a></div>
+  </div>
+  <div class="label">C · původní Premium mix (11,5 s, pro srovnání)</div>
+</section>
+</body>
+</html>
