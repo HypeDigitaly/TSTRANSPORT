@@ -71,8 +71,8 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 
-def build(name, T, shots):
-    OUT.mkdir(exist_ok=True)
+def timeline(T, shots):
+    """ffmpeg inputs + filter graph (output label [out]) for one variant at native 1280x720."""
     segs = list(shots)
     if T > 0:
         # seamless loop: start slightly into shot 1 and dissolve the last shot into
@@ -101,6 +101,12 @@ def build(name, T, shots):
         fc = ";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(n)) \
             + f"concat=n={n}:v=1:a=0[out]"
         dur = sum(b - a for _, a, b in segs)
+    return inputs, fc, dur
+
+
+def build(name, T, shots):
+    OUT.mkdir(exist_ok=True)
+    inputs, fc, dur = timeline(T, shots)
     mp4 = OUT / f"hero_{name}.mp4"
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[out]",
          "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-profile:v", "high",
@@ -114,7 +120,53 @@ def build(name, T, shots):
           f"webm {(OUT / f'hero_{name}.webm').stat().st_size/1e6:.2f} MB")
 
 
+# ---- web export (site/public/video) -------------------------------------------------
+# Source clips are 1280x720, so "higher resolution" = a clean high-bitrate master,
+# lanczos upscale + light sharpening (crisper than the browser's bilinear upscale)
+# and, for phones held upright, a 9:16 centre crop: CSS object-fit:cover shows only
+# that strip anyway, so all pixels and bitrate go to what is actually visible.
+WEB = HERE.parent / "site" / "public" / "video"
+# light denoise first: the AI clips carry fine noise that only eats bitrate
+DN = "hqdn3d=1.2:1.2:5:5"
+SHARP = "unsharp=5:5:0.55:5:5:0"
+WEB_OUTPUTS = {
+    # suffix: (video filter after the master, x264 crf, x264 maxrate, vp9 crf, vp9 bitrate cap)
+    "1080": (f"{DN},scale=1920:1080:flags=lanczos,{SHARP}", 22, "2.4M", 32, "1.7M"),
+    "720": (f"{DN},{SHARP}", 22, "1.7M", 32, "1.2M"),
+    "m": (f"crop=406:720:(iw-406)/2:0,{DN},scale=720:1280:flags=lanczos,{SHARP}", 22, "1.5M", 32, "1.05M"),
+}
+
+
+def build_web(name, T, shots, slug="e"):
+    WEB.mkdir(parents=True, exist_ok=True)
+    inputs, fc, _ = timeline(T, shots)
+    master = OUT / f"hero_{name}_master.mkv"
+    run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[out]",
+         "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "8", "-pix_fmt", "yuv420p", str(master)])
+    for suf, (vf, crf264, max264, crf9, max9) in WEB_OUTPUTS.items():
+        base = WEB / f"hero-{slug}-{suf}"
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(master), "-vf", f"{vf},format=yuv420p", "-an",
+             "-c:v", "libx264", "-preset", "veryslow", "-crf", str(crf264),
+             "-maxrate", max264, "-bufsize", f"{float(max264[:-1]) * 2:g}M",
+             "-profile:v", "high", "-pix_fmt", "yuv420p", "-g", "48", "-movflags", "+faststart",
+             f"{base}.mp4"])
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(master), "-vf", f"{vf},format=yuv420p", "-an",
+             "-c:v", "libvpx-vp9", "-b:v", max9, "-crf", str(crf9), "-row-mt", "1", "-tile-columns", "2",
+             "-deadline", "good", "-cpu-used", "1", "-g", "48", f"{base}.webm"])
+        print(f"{base.name}: mp4 {Path(f'{base}.mp4').stat().st_size/1e6:.2f} MB, "
+              f"webm {Path(f'{base}.webm').stat().st_size/1e6:.2f} MB")
+    # poster = first frame of the 1080 render (sharpened), hero LCP image
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(WEB / f"hero-{slug}-1080.mp4"), "-frames:v", "1",
+         "-q:v", "2", str(HERE.parent / "site" / "src" / "assets" / "hero-poster.jpg")])
+    master.unlink()  # 50+ MB mezisoubor, kdykoli jde vyrobit znovu
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--web"]:
+        # python HeroVideo/build_variants.py --web [E_denni-provoz]
+        nm = (sys.argv[2:] or ["E_denni-provoz"])[0]
+        build_web(nm, *VARIANTS[nm])
+        raise SystemExit
     names = sys.argv[1:] or list(VARIANTS)
     for nm in names:
         build(nm, *VARIANTS[nm])

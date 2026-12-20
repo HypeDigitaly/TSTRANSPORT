@@ -197,7 +197,8 @@
     transparent 74%,rgba(84,136,176,.2) 82%,transparent 90%);
   -webkit-mask-image:radial-gradient(120% 90% at 50% 50%,#000 30%,transparent 78%);mask-image:radial-gradient(120% 90% at 50% 50%,#000 30%,transparent 78%)}
 .aura-shine{top:0;bottom:0;left:-60%;width:60%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 70%,transparent 100%);will-change:transform;animation:aura-shine 11s cubic-bezier(.4,0,.2,1) 2s infinite}
-.aura-grain{inset:0;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* zrno je čistě černé → „normal“ s průhledností vypadá stejně jako multiply, ale nevyžaduje další GPU vrstvu pro míchání */
+.aura-grain{inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .aura.is-paused>span{animation-play-state:paused}
 
 /* Jedna paleta pro celý web (ocelově modrá + bílé světlo) */
@@ -224,6 +225,13 @@
   55%,100%{transform:translate3d(370%,0,0)}
 }
 @media (prefers-reduced-motion:reduce){.aura>span{animation:none}}
+/* Telefony a tablety: aura stojí (vykreslí se jednou do vrstvy sekce, při scrollu nic nepřepočítává).
+   Pomalý pohyb skvrn (22–31 s) na malé obrazovce stejně skoro není poznat, ale 6 velkých animovaných vrstev
+   pod maskou na sekci stálo při scrollu GPU výkon → trhání. */
+@media (hover:none) and (pointer:coarse){
+  .aura>span{animation:none;will-change:auto}
+  .aura-shine{display:none}
+}
 
 /* --- Úvod: parallax (logika src/scripts/parallax.ts) ---
    .px-media = fotka, která jede pomaleji než stránka. */

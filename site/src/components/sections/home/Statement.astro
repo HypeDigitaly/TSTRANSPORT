@@ -3,7 +3,8 @@
  * Statement + „Působíme i mezinárodně“ v jedné světlé sekci:
  * krátký nadpis a text nahoře, pod ním rotující glóbus (cobe, React ostrůvek),
  * jehož spodní polovina se rozplyne do pozadí.
- * Glóbus se načte až při přiblížení k sekci (client:visible).
+ * Glóbus se připraví, jakmile má prohlížeč volno (client:idle) – ne až při příjezdu k sekci:
+ * kompilace WebGL shaderů a hydratace Reactu by jinak padly přesně doprostřed scrollu a stránka by cukla.
  */
 import Aura from '@/components/Aura.astro';
 import { Globe } from '@/components/ui/globe';
@@ -19,6 +20,6 @@ const d = t(Astro.props.locale).home.statement;
     <p>{d.text}</p>
   </div>
   <div class="statement-globe" aria-hidden="true">
-    <Globe client:visible className="max-w-none" />
+    <Globe client:idle className="max-w-none" />
   </div>
 </section>

@@ -11,7 +11,7 @@ const d = t(Astro.props.locale).home.feats;
     <div class="g3 grid3" data-reveal-children>
       {d.items.map((f, i) => (
         <article class="feat">
-          <div class="media"><Img src={featsImg[i]} alt={f.alt} preset="card3" class="img-45" /></div>
+          <div class="media"><Img src={featsImg[i]} alt={f.alt} preset={featsImg[i].width > featsImg[i].height ? 'card3wide' : 'card3'} class="img-45" /></div>
           <div class="feat-body">
             <h3>{f.title}</h3>
             <p>{f.text}</p>

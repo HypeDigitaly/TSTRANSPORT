@@ -8,6 +8,9 @@
  * (šetří baterii i GPU). S prefers-reduced-motion se sám neotáčí, jen jde táhnout.
  *
  * Táhnutí: vodorovně otáčí glóbus, svislý pohyb nechá stránku scrollovat (touch-action: pan-y).
+ *
+ * Telefony/tablety: během scrollu se glóbus nepřekresluje (WebGL každý snímek by na mobilní GPU
+ * soupeřilo se scrollem a stránka by cukala). Jakmile scroll dojede, plynule se znovu roztočí.
  */
 import createGlobe, { type COBEOptions } from "cobe"
 import { useEffect, useRef } from "react"
@@ -78,6 +81,7 @@ export function Globe({
     if (!wrap || !canvas) return
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches
     const dpr = Math.min(window.devicePixelRatio || 1, config.devicePixelRatio || 2)
     let size = canvas.offsetWidth
 
@@ -99,11 +103,17 @@ export function Globe({
     let last = 0
     let onScreen = false
     let shown = false
+    /** Na dotyku: probíhá scroll (glóbus stojí). */
+    let scrolling = false
+    let scrollTimer = 0
+    /** 0…1 – rozjezd otáčení po pauze, ať se glóbus nerozběhne skokem. */
+    let spinGain = 1
 
     const frame = (now: number) => {
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0
       last = now
-      if (!reduce && pointerStart.current === null) phi += SPIN * dt
+      spinGain = Math.min(1, spinGain + dt * 1.5)
+      if (!reduce && pointerStart.current === null) phi += SPIN * dt * spinGain * spinGain
       dragSmooth += (drag.current - dragSmooth) * Math.min(1, dt * 10)
       globe.update({ phi: phi + dragSmooth, width: size * dpr, height: size * dpr })
       if (!shown) {
@@ -113,7 +123,8 @@ export function Globe({
       raf = requestAnimationFrame(frame)
     }
     const start = () => {
-      if (raf || !onScreen || document.hidden) return
+      // první snímek vykreslit i během scrollu (jinak by glóbus zůstal neviditelný, dokud se nezastaví)
+      if (raf || !onScreen || document.hidden || (scrolling && shown)) return
       last = 0
       raf = requestAnimationFrame(frame)
     }
@@ -133,18 +144,35 @@ export function Globe({
         onScreen = entry.isIntersecting
         onScreen ? start() : stop()
       },
-      { rootMargin: "100px 0px" },
+      // s předstihem: první vykreslení (nahrání do GPU) proběhne ještě mimo záběr
+      { rootMargin: "300px 0px" },
     )
     io.observe(wrap)
 
     const onVisibility = () => (document.hidden ? stop() : start())
     document.addEventListener("visibilitychange", onVisibility)
 
+    const onScroll = () => {
+      scrolling = true
+      if (raf && shown) {
+        spinGain = 0
+        stop()
+      }
+      clearTimeout(scrollTimer)
+      scrollTimer = window.setTimeout(() => {
+        scrolling = false
+        start()
+      }, 160)
+    }
+    if (touch) window.addEventListener("scroll", onScroll, { passive: true })
+
     return () => {
       stop()
       ro.disconnect()
       io.disconnect()
       document.removeEventListener("visibilitychange", onVisibility)
+      window.removeEventListener("scroll", onScroll)
+      clearTimeout(scrollTimer)
       globe.destroy()
     }
   }, [config])

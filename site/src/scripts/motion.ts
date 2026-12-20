@@ -8,6 +8,12 @@ import Lenis from 'lenis';
 
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/**
+ * Dotyková zařízení (telefon, tablet): Lenis vůbec nespouštět. Dotykový scroll je nativní (Lenis ho
+ * stejně nevyhlazuje), ale jeho smyčka by si každý snímek vyžádala práci hlavního vlákna – a ta by
+ * soupeřila s plynulým GPU scrollem na 60/120 Hz. Plynulé posuny na kotvy obstará prohlížeč sám.
+ */
+const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
 /* ---------- 1) Plynulý scroll ---------- */
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -23,7 +29,10 @@ export let lenis: Lenis | null = null;
 export const smoothScrollTo = (target: number | HTMLElement) => {
   const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY;
   if (!lenis) {
-    window.scrollTo(0, y);
+    const behavior: ScrollBehavior = reduce ? 'instant' : 'smooth';
+    // prvek: scrollIntoView respektuje scroll-margin-top (cíl dojede pod lištu nahoře)
+    if (typeof target === 'number') window.scrollTo({ top: y, behavior });
+    else target.scrollIntoView({ behavior, block: 'start' });
     return;
   }
   const dist = Math.abs(y - window.scrollY);
@@ -32,7 +41,7 @@ export const smoothScrollTo = (target: number | HTMLElement) => {
   lenis.resize(); // čerstvá výška stránky, jinak může cíl oříznout
   lenis.scrollTo(target, { duration, easing: easeInOutCubic, force: true });
 };
-if (!reduce) {
+if (!reduce && !touch) {
   lenis = new Lenis({
     autoRaf: true,
     lerp: 0.1,
@@ -60,6 +69,7 @@ if (!reduce) {
     smoothScrollTo(id === 'top' ? 0 : el);
   });
 }
+// Dotyk: kotvy obstará prohlížeč (html { scroll-behavior: smooth } + scroll-margin-top), nic dalšího netřeba.
 
 /* ---------- 0) Fotky: dekódovat předem ----------
  * Velké fotky (až 2560 px) se jinak dekódují a nahrávají do GPU až ve chvíli, kdy vjedou na obrazovku,
@@ -98,11 +108,13 @@ if (root.classList.contains('rv')) {
     el.classList.add('rv-done');
   };
 
+  // Délka přechodu podle global.css (bg 1,4 s, ostatní 1,1 s). Napevno – getComputedStyle by při každém
+  // odhalení vynutil přepočet stylů celé stránky uprostřed scrollu.
   const show = (el: HTMLElement, delay: number) => {
     el.style.setProperty('--rv-delay', `${delay}ms`);
     el.classList.add('is-in');
-    const ms = parseFloat(getComputedStyle(el).transitionDuration) * 1000 + delay + 80;
-    window.setTimeout(() => done(el), ms || 1400);
+    const ms = (el.dataset.reveal === 'bg' ? 1400 : 1100) + delay + 80;
+    window.setTimeout(() => done(el), ms);
   };
 
   const pending = new Set(items);
@@ -144,9 +156,10 @@ if (root.classList.contains('rv')) {
 
   // Skoky bez průchodu viewportem (načtení s #hash, End, tažení scrollbaru) a konec stránky,
   // kde spodních 10 % viewportu už nikdy „nevjede“ do sledované oblasti.
-  let ticking = false;
+  // Kontroluje se až po dojetí scrollu (ne v každém snímku): čtení poloh všech čekajících prvků
+  // by při scrollu na mobilu bralo čas, který patří plynulému pohybu.
+  let timer = 0;
   const sweep = () => {
-    ticking = false;
     if (!pending.size) return;
     const vh = window.innerHeight;
     const atEnd = window.scrollY + vh >= root.scrollHeight - 4;
@@ -159,7 +172,8 @@ if (root.classList.contains('rv')) {
     reveal(late);
   };
   const onScroll = () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(sweep); }
+    clearTimeout(timer);
+    timer = window.setTimeout(() => requestAnimationFrame(sweep), 120);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('hashchange', onScroll);

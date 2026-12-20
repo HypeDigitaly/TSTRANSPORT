@@ -38,7 +38,12 @@ const d = t(locale);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (v && !reduce && !conn?.saveData) {
     const start = () => {
-      const q = window.innerWidth < 760 ? '540' : '720';
+      // m    = výřez na výšku 720×1280 (telefon na výšku: cover stejně ukáže jen prostřední pruh videa)
+      // 1080 = velké / husté obrazovky, 720 = zbytek (malé notebooky, tablety na šířku s nízkou hustotou)
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const px = w * Math.min(window.devicePixelRatio || 1, 2);
+      const q = w / h < 0.75 ? 'm' : px > 1400 ? '1080' : '720';
       for (const [ext, type] of [['webm', 'video/webm'], ['mp4', 'video/mp4']]) {
         const s = document.createElement('source');
         s.src = `/video/hero-e-${q}.${ext}`;
