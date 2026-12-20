@@ -128,16 +128,22 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* --- Hero header (1:1) --- */
-.hdr{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;gap:24px}
-.hdr-logo{width:56px;height:56px;display:block}
+.hdr{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;gap:24px}
+.hdr-logo{width:88px;height:88px;display:block}
 .hdr-nav{display:flex;gap:45px}
 .hdr-right{display:flex;align-items:center;gap:20px}
 .hdr-current{text-decoration:underline;text-underline-offset:6px}
 .lang-slot{display:inline-flex;min-height:44px;align-items:center}
 
-/* --- Hamburger (design systém: 2 linky 1px, 18px, tap target 44px) --- */
-.hamb{display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:none;border:0;padding:0;color:inherit;cursor:pointer;border-radius:999px}
-.hamb span{display:block;width:18px;height:1px;background:currentColor;border-radius:2.25px}
+/* --- Kompaktní tlačítka v hlavičce: stejná výška (44 px) jako přepínač jazyků --- */
+.btn.btn-sm,.ihb.ihb-sm{min-height:44px;font-size:13px;letter-spacing:.08em}
+.btn.btn-sm{padding:0 22px}
+.ihb.ihb-sm{padding:0 22px 0 36px}
+.ihb-sm .ihb-d{left:17px;width:7px;height:7px;top:calc(50% - 3.5px)}
+
+/* --- Hamburger: 3 tučné stejné linky (2 px, 22 px), tap target 44 px --- */
+.hamb{display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:none;border:0;padding:0;color:inherit;cursor:pointer;border-radius:999px}
+.hamb span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px}
 
 /* --- Úvod: Hero --- */
 /* Vždy přesně výška okna (mobil, tablet, desktop, monitor na výšku). svh = bez skákání lišty na mobilu. */
@@ -149,6 +155,8 @@
 .hero-eyebrow{display:flex;align-items:center;gap:10px}
 .hero-title{margin:0;font-size:clamp(44px,5.6vw,80px);font-weight:600;line-height:1.06;letter-spacing:-.03em}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;align-items:center}
+/* Obě tlačítka v hero stejně široká (podle delšího popisku) */
+.hero-btns{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
 .support-tag{opacity:.8}
 
 /* --- Úvod: Statement --- */
@@ -393,16 +401,16 @@ summary.faq::marker{content:''}
    ============================================================ */
 .sbar{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;background:#031e25;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 40px;transform:translateY(-100%);visibility:hidden;transition:transform 260ms ease,visibility 0s linear 260ms}
 .sbar.is-visible{transform:none;visibility:visible;transition:transform 260ms ease,visibility 0s}
-.sbar-logo{width:40px;height:40px;display:block}
+.sbar-logo{width:52px;height:52px;display:block}
 .sbar-nav{display:flex;gap:36px}
 .sbar-right{display:flex;align-items:center;gap:16px}
 .sbar .lang-slot{min-height:44px}
 
-.mmenu{position:fixed;inset:0;z-index:60;background:#031e25;color:#ffffff;display:flex;flex-direction:column;overflow-y:auto;padding:20px 20px 40px}
+.mmenu{position:fixed;inset:0;z-index:60;background:#031e25;color:#ffffff;display:flex;flex-direction:column;overflow-y:auto;padding:14px 20px 40px}
 .mmenu[hidden]{display:none}
 .mmenu-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .mmenu-close{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:inherit;cursor:pointer;position:relative;border-radius:999px}
-.mmenu-close span{position:absolute;width:18px;height:1px;background:currentColor;border-radius:2.25px}
+.mmenu-close span{position:absolute;width:22px;height:2px;background:currentColor;border-radius:2px}
 .mmenu-close span:first-child{transform:rotate(45deg)}
 .mmenu-close span:last-child{transform:rotate(-45deg)}
 .mmenu-nav{display:flex;flex-direction:column;margin-top:48px;border-bottom:1px solid rgba(255,255,255,.3)}
@@ -448,7 +456,9 @@ html.menu-open, html.menu-open body{overflow:hidden}
 }
 /* <760: mobil */
 @media (max-width:760px){
-  .hdr{padding:16px 20px}
+  .hdr{padding:14px 20px}
+  .hdr-logo{width:76px;height:76px}
+  .hero-btns{grid-auto-flow:row;width:100%;max-width:420px}
   .hdr .lang-slot{display:none}
   .sbar{padding:0 20px}
   .sbar .lang-slot{display:none}
@@ -607,7 +617,7 @@ main [id]:not(#top) { scroll-margin-top: 64px; }
   .hamb:hover, .mmenu-close:hover { background-color: rgba(255,255,255,.1); }
   .hamb span { transition: transform 450ms var(--ease-out), width 450ms var(--ease-out); }
   .hamb:hover span:first-child { transform: translateY(-1.5px); }
-  .hamb:hover span:last-child { transform: translateY(1.5px); width: 12px; }
+  .hamb:hover span:last-child { transform: translateY(1.5px); width: 14px; }
   .mmenu-close:hover { transform: rotate(90deg); }
 
   /* Mobilní menu (tablet / malý notebook s myší) */

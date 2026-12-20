@@ -22,8 +22,10 @@ const d = t(locale);
       <div class="lbl hero-eyebrow" data-in style="--i:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>{d.home.hero.eyebrow}</div>
       <h1 class="hero-title" data-in style="--i:1">{d.home.hero.title}</h1>
       <div class="hero-actions">
-        <HoverButton href={company.phoneTel} label={d.actions.callNonstop} data-in style="--i:2" />
-        <a class="btn bo mw170" href="#sluzby" data-in style="--i:3">{d.actions.ourServices}</a>
+        <div class="hero-btns">
+          <HoverButton href={company.phoneTel} label={d.actions.callNonstop} data-in style="--i:2" />
+          <a class="btn bo" href="#sluzby" data-in style="--i:3">{d.actions.ourServices}</a>
+        </div>
         {d.supportLang && <span class="lbl support-tag" data-in style="--i:4">{d.supportLang}</span>}
       </div>
     </div>

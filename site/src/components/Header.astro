@@ -14,7 +14,7 @@ const nav = navLinks(locale, page);
 ---
 <header class="hdr">
   {/* data-in="down": úvodní nástup shora (pořadí --i, viz global.css „Úvodní nástup“) */}
-  <a href={nav.logoHref} aria-label={nav.logoAria} data-in="down"><Logo size={56} alt={d.logoAlt} class="hdr-logo" eager /></a>
+  <a href={nav.logoHref} aria-label={nav.logoAria} data-in="down"><Logo size={88} alt={d.logoAlt} class="hdr-logo" eager /></a>
   <nav class="hdr-nav navl" aria-label={d.header.mainNavAria}>
     {nav.main.map((l, i) => (
       <a class:list={['lbl navlink', { 'hdr-current': l.current }]} data-in="down" style={`--i:${i + 1}`} href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
@@ -25,7 +25,7 @@ const nav = navLinks(locale, page);
     <div class="lang-slot" data-in="down">
       <LanguageSwitcher client:idle current={locale} hrefs={switcherHrefs(page)} ariaLabel={d.header.langSwitcherAria} />
     </div>
-    <HoverButton class="navl hdr-cta" data-in="down" href={nav.contactHref} label={d.header.cta} />
-    <button class="hamb" data-in="down" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label={d.header.menuOpen}><span></span><span></span></button>
+    <HoverButton class="navl hdr-cta ihb-sm" data-in="down" href={nav.contactHref} label={d.header.cta} />
+    <button class="hamb" data-in="down" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label={d.header.menuOpen}><span></span><span></span><span></span></button>
   </div>
 </header>

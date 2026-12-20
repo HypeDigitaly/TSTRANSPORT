@@ -12,7 +12,7 @@ const d = t(locale);
 const nav = navLinks(locale, page);
 ---
 <div class="sbar" data-sticky inert aria-hidden="true">
-  <a href={nav.logoHref} aria-label={nav.logoAria}><Logo size={40} alt={d.logoAlt} class="sbar-logo" /></a>
+  <a href={nav.logoHref} aria-label={nav.logoAria}><Logo size={52} alt={d.logoAlt} class="sbar-logo" /></a>
   <nav class="sbar-nav" aria-label={d.header.mainNavAria}>
     {nav.main.map((l) => (
       <a class="lbl navlink" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
@@ -23,8 +23,8 @@ const nav = navLinks(locale, page);
     <div class="lang-slot">
       <LanguageSwitcher client:idle current={locale} hrefs={switcherHrefs(page)} ariaLabel={d.header.langSwitcherAria} />
     </div>
-    <a class="btn bw" href={company.phoneTel}>{d.header.call}</a>
-    <button class="hamb" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label={d.header.menuOpen}><span></span><span></span></button>
+    <a class="btn bw btn-sm" href={company.phoneTel}>{d.header.call}</a>
+    <button class="hamb" type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label={d.header.menuOpen}><span></span><span></span><span></span></button>
   </div>
 </div>
 
