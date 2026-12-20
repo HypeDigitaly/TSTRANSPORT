@@ -16,7 +16,7 @@ const { locale } = Astro.props;
 const d = t(locale);
 ---
 <BaseLayout locale={locale} route="home" title={d.meta.home.title} description={d.meta.home.description}>
-  <StructuredData slot="head" locale={locale} faq={d.home.faq} />
+  <StructuredData slot="head" locale={locale} route="home" faq={d.home.faq} />
   <main>
   <Hero locale={locale} />
   <ServicesStack locale={locale} />

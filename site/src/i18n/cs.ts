@@ -10,14 +10,18 @@ const cs = {
 
   meta: {
     home: {
-      title: 'TS Transport – přeprava, stěhování a skladování | Teplice, nonstop 24/7',
+      title: 'Stěhování a přeprava Teplice, nonstop 24/7 | TS Transport',
       description:
-        'TS Transport: lokální i mezinárodní přeprava, stěhování, balení, skladování a import / export vozidel. Vaše zásilky v nejlepších rukou – volejte 24/7 na 608 764 854.',
+        'Stěhování bytů i firem, přeprava po Česku i do Německa, balení, skladování a dovoz vozidel. TS Transport Teplice – volejte nonstop 608 764 854.',
     },
     services: {
-      title: 'Služby – přeprava, stěhování, skladování a import vozidel | TS Transport',
+      title: 'Přeprava, stěhování, skladování a dovoz aut | TS Transport',
       description:
-        'TS Transport: pozemní, námořní a letecká přeprava, stěhování domácností i firem, balení, skladování na míru a import / export vozidel. Teplice, nonstop 24/7.',
+        'Pozemní, námořní i letecká přeprava, stěhování domácností a firem, balení, skladování na míru a import / export vozidel. TS Transport Teplice, 24/7.',
+    },
+    sitemap: {
+      title: 'Mapa stránek | TS Transport',
+      description: 'Přehled všech stránek a sekcí webu TS Transport: přeprava, stěhování, balení, skladování a import / export vozidel – česky, německy i anglicky.',
     },
     notFound: {
       title: 'Stránka nenalezena (404) | TS Transport',
@@ -300,6 +304,7 @@ const cs = {
     companyId: 'IČO {ico}',
     registry: 'Zapsaná v obchodním rejstříku vedeném Krajským soudem v Ústí nad Labem, spisová značka {file}',
     footerNavAria: 'Navigace v patičce',
+    sitemap: 'Mapa stránek',
   },
 
   notFound: {
@@ -308,6 +313,18 @@ const cs = {
     text: 'Odkaz je možná zastaralý nebo obsahuje překlep. Pokračujte na úvodní stránku nebo na přehled služeb.',
     home: 'Na úvod',
     services: 'Naše služby',
+  },
+
+  sitemapPage: {
+    label: 'Mapa stránek',
+    title: 'Všechny stránky na jednom místě',
+    text: 'Rychlý přehled webu TS Transport. Vyberte stránku nebo rovnou konkrétní sekci.',
+    pagesLabel: 'Stránky',
+    pagesTitle: 'Obsah webu',
+    sectionsAria: 'Sekce stránky',
+    languagesLabel: 'Jazykové verze',
+    xmlLabel: 'Pro vyhledávače',
+    xmlText: 'Strojově čitelná mapa stránek ve formátu XML (Google, Seznam, Bing).',
   },
 
   schema: {

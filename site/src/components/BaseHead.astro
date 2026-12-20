@@ -9,14 +9,31 @@ const d = t(locale);
 const site = Astro.site ?? new URL(company.url);
 const canonical = new URL(Astro.url.pathname, site).href;
 const alternates = noindex ? [] : getAlternates(route, site);
-const ogImage = new URL(`/og/og-${locale}.jpg`, site).href;
+
+/*
+ * Náhled pro sdílení (WhatsApp, Facebook, LinkedIn, X…): logo uprostřed, 1200×630, viz scripts/make-og.py.
+ * OG_VERSION zvýšit po každé změně obrázků – sociální sítě si náhled drží v cache podle URL.
+ */
+const OG_VERSION = '2';
+const ogPage = route === 'services' ? 'services' : 'home';
+const ogImage = new URL(`/og/${ogPage}-${locale}.jpg?v=${OG_VERSION}`, site).href;
+const ogImageAlt = `${company.brand} – ${d.meta[route === 'services' ? 'services' : 'home'].title.split(' | ')[0]}`;
 const ogAlt = LOCALES.filter((l) => l !== locale).map((l) => t(l).ogLocale);
+
+/* Ověření vlastnictví webu (volitelné, Netlify → Environment variables). */
+const verify = {
+  google: import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION,
+  seznam: import.meta.env.PUBLIC_SEZNAM_VERIFICATION,
+  bing: import.meta.env.PUBLIC_BING_VERIFICATION,
+};
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-{noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+{noindex
+  ? <meta name="robots" content="noindex, follow" />
+  : <><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /><link rel="canonical" href={canonical} /></>}
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
 <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
@@ -29,17 +46,29 @@ const ogAlt = LOCALES.filter((l) => l !== locale).map((l) => t(l).ogLocale);
 <meta property="og:locale" content={d.ogLocale} />
 {ogAlt.map((l) => <meta property="og:locale:alternate" content={l} />)}
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:secure_url" content={ogImage} />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={d.home.hero.title} />
+<meta property="og:image:alt" content={ogImageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
 
+{/* Ikony: monogram loga v tmavém kruhu (čitelné i v 16 px), viz scripts/make-icons.py */}
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <link rel="manifest" href="/site.webmanifest" />
+<meta name="application-name" content={company.brand} />
+<meta name="apple-mobile-web-app-title" content={company.brand} />
 <meta name="theme-color" content="#031e25" />
 <meta name="format-detection" content="telephone=no" />
+
+{verify.google && <meta name="google-site-verification" content={verify.google} />}
+{verify.seznam && <meta name="seznam-wmt" content={verify.seznam} />}
+{verify.bing && <meta name="msvalidate.01" content={verify.bing} />}

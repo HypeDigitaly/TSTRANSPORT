@@ -2,7 +2,7 @@
 /** Patička — 1:1. Navíc: IČO a zápis v OR (§ 435 ZOK), štítek jazyka podpory. */
 import Logo from './Logo.astro';
 import { company } from '@/data/site';
-import { fill, t, type Locale } from '@/i18n/utils';
+import { fill, path, t, type Locale } from '@/i18n/utils';
 import { navLinks, type PageKey } from '@/lib/nav';
 interface Props { locale: Locale; page: PageKey }
 const { locale, page } = Astro.props;
@@ -29,7 +29,7 @@ const year = 2026;
     </div>
     <div class="ftr-bottom" data-reveal>
       <span>© {year} {company.name} · {d.footer.rights}</span><span>{d.footer.claim}</span>
-      <span class="ftr-legal">{fill(d.footer.companyId, { ico: company.ico })} · {fill(d.footer.registry, { file: company.registryFile })}</span>
+      <span class="ftr-legal">{fill(d.footer.companyId, { ico: company.ico })} · {fill(d.footer.registry, { file: company.registryFile })} · {page === 'sitemap' ? <span aria-current="page">{d.footer.sitemap}</span> : <a class="ftr-map" href={path('sitemap', locale)}>{d.footer.sitemap}</a>}</span>
     </div>
   </div>
 </footer>

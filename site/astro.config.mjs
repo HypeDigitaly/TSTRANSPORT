@@ -5,7 +5,7 @@ import netlify from '@astrojs/netlify';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://www.tstransport.cz',
+  site: 'https://tstransport.cz',
   trailingSlash: 'always',
   output: 'static',
   adapter: netlify({ imageCDN: false }),
@@ -15,8 +15,9 @@ export default defineConfig({
     locales: ['cs', 'de', 'en'],
     routing: { prefixDefaultLocale: false },
   },
-  build: { format: 'directory' },
   compressHTML: true,
+  /* CSS přímo v HTML: odpadá blokující požadavek na .css (rychlejší FCP/LCP, hlavně na mobilu). */
+  build: { format: 'directory', inlineStylesheets: 'always' },
   vite: {
     plugins: [tailwindcss()],
   },

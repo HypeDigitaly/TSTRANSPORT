@@ -1,6 +1,6 @@
 import { path, t, type Locale } from '@/i18n/utils';
 
-export type PageKey = 'home' | 'services' | 'notFound';
+export type PageKey = 'home' | 'services' | 'sitemap' | 'notFound';
 
 export interface NavLink { label: string; href: string; current?: boolean }
 
@@ -12,7 +12,7 @@ export function navLinks(locale: Locale, page: PageKey) {
   const onHome = page === 'home';
   const onSvc = page === 'services';
   // Sekce #postup a #faq existují na Úvodu i na Službách; 404 odkazuje na Úvod.
-  const base = page === 'notFound' ? home : '';
+  const base = page === 'notFound' || page === 'sitemap' ? home : '';
   return {
     home,
     services: svc,

@@ -1,6 +1,8 @@
 # ============================================================
 # TS Transport — konfigurace Netlify (jediný zdroj pravdy).
 # Web je ve složce site/ (Astro, output: 'static').
+# Hlavní doména: https://tstransport.cz (BEZ www). www → bez www přesměrovává Netlify
+# (Domain management: primární doména = tstransport.cz). Musí sedět s `site` v astro.config.mjs.
 # ============================================================
 
 [build]
@@ -45,6 +47,22 @@
 
 [[headers]]
   for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Favicony a ikony: týden (při změně ikon stačí počkat nebo změnit název souboru)
+[[headers]]
+  for = "/favicon*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/icon-*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
 

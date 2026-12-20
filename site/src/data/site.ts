@@ -6,7 +6,7 @@
 export const company = {
   name: 'T&S Transport s.r.o.',
   brand: 'TS Transport',
-  url: 'https://www.tstransport.cz',
+  url: 'https://tstransport.cz',
   phoneE164: '+420608764854',
   phoneTel: 'tel:+420608764854',
   phoneIntl: '+420 608 764 854',

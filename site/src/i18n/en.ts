@@ -10,14 +10,18 @@ const en: Dict = {
 
   meta: {
     home: {
-      title: 'TS Transport – Freight, Removals & Storage | Czech Republic',
+      title: 'Removals & Freight Czech Republic, 24/7 | TS Transport',
       description:
-        'Local and international freight transport, removals, packing, storage and vehicle import & export from Teplice, Czech Republic. Call 24/7: +420 608 764 854.',
+        'Home and office removals, freight across the Czech Republic, Germany and Europe, packing, storage and vehicle import & export. Call 24/7: +420 608 764 854.',
     },
     services: {
       title: 'Freight, Removals, Storage & Vehicle Import | TS Transport',
       description:
         'Road, sea and air freight, home & office removals, international moves, packing, flexible storage and vehicle import & export. Teplice, Czech Republic, 24/7.',
+    },
+    sitemap: {
+      title: 'Sitemap | TS Transport',
+      description: 'All pages and sections of the TS Transport website: freight transport, removals, packing, storage and vehicle import & export – in English, Czech and German.',
     },
     notFound: {
       title: 'Page not found (404) | TS Transport',
@@ -299,6 +303,7 @@ const en: Dict = {
     /** {ico} and {file} are filled in from data/site.ts */
     companyId: 'Company ID (IČO) {ico}',
     registry: 'Registered in the Commercial Register of the Regional Court in Ústí nad Labem, file no. {file}',
+    sitemap: 'Sitemap',
     footerNavAria: 'Footer navigation',
   },
 
@@ -308,6 +313,18 @@ const en: Dict = {
     text: 'The link may be out of date or contain a typo. Head to the home page or browse our services.',
     home: 'Back to home',
     services: 'Our services',
+  },
+
+  sitemapPage: {
+    label: 'Sitemap',
+    title: 'Every page in one place',
+    text: 'A quick overview of the TS Transport website. Pick a page or jump straight to a section.',
+    pagesLabel: 'Pages',
+    pagesTitle: 'Website contents',
+    sectionsAria: 'Page sections',
+    languagesLabel: 'Language versions',
+    xmlLabel: 'For search engines',
+    xmlText: 'Machine-readable XML sitemap (Google, Bing, Seznam).',
   },
 
   schema: {

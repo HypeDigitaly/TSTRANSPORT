@@ -1,11 +1,17 @@
 {
-  "name": "T&S Transport s.r.o.",
+  "id": "/",
+  "name": "TS Transport – přeprava, stěhování, skladování",
   "short_name": "TS Transport",
-  "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ],
+  "description": "Stěhování a přeprava Teplice, Česko ↔ Evropa. Nonstop 24/7: +420 608 764 854.",
+  "lang": "cs",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
   "theme_color": "#031e25",
-  "background_color": "#e5e7eb",
-  "display": "browser"
+  "background_color": "#031e25",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

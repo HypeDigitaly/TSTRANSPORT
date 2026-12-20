@@ -10,14 +10,18 @@ const de: Dict = {
 
   meta: {
     home: {
-      title: 'TS Transport – Spedition, Umzug & Lagerung | 24/7 aus Teplice',
+      title: 'Umzug & Spedition Tschechien–Deutschland 24/7 | TS Transport',
       description:
-        'Spedition, Umzug Tschechien–Deutschland, Verpackung, Lagerung und Fahrzeugimport/-export: TS Transport aus Teplice ist 24/7 für Sie da. Jetzt anrufen!',
+        'Umzüge und Transporte zwischen Tschechien und Deutschland, Verpackung, Lagerung und Fahrzeugimport. TS Transport – 24/7 erreichbar, wir sprechen Deutsch.',
     },
     services: {
       title: 'Spedition, Umzug, Lagerung & Fahrzeugimport | TS Transport',
       description:
         'Land-, See- und Luftfracht, Privat- und Firmenumzüge, Verpackung, Lagerung nach Maß sowie Fahrzeugimport und -export. TS Transport aus Teplice – 24/7.',
+    },
+    sitemap: {
+      title: 'Seitenübersicht | TS Transport',
+      description: 'Alle Seiten von TS Transport im Überblick: Spedition, Umzug, Verpackung, Lagerung sowie Fahrzeugimport und -export – auf Deutsch, Tschechisch, Englisch.',
     },
     notFound: {
       title: 'Seite nicht gefunden (404) | TS Transport',
@@ -292,6 +296,7 @@ const de: Dict = {
     claim: 'Ihre Sendungen in besten Händen',
     companyId: 'IČO (Firmen-ID) {ico}',
     registry: 'Eingetragen im Handelsregister beim Kreisgericht Ústí nad Labem, Aktenzeichen {file}',
+    sitemap: 'Seitenübersicht',
     footerNavAria: 'Footer-Navigation',
   },
 
@@ -301,6 +306,18 @@ const de: Dict = {
     text: 'Der Link ist möglicherweise veraltet oder enthält einen Tippfehler. Weiter geht es zur Startseite oder zur Übersicht unserer Leistungen.',
     home: 'Zur Startseite',
     services: 'Unsere Leistungen',
+  },
+
+  sitemapPage: {
+    label: 'Seitenübersicht',
+    title: 'Alle Seiten auf einen Blick',
+    text: 'Schneller Überblick über die Website von TS Transport. Wählen Sie eine Seite oder direkt einen Bereich.',
+    pagesLabel: 'Seiten',
+    pagesTitle: 'Inhalt der Website',
+    sectionsAria: 'Bereiche der Seite',
+    languagesLabel: 'Sprachversionen',
+    xmlLabel: 'Für Suchmaschinen',
+    xmlText: 'Maschinenlesbare Sitemap im XML-Format (Google, Bing, Seznam).',
   },
 
   schema: {

@@ -1,28 +1,44 @@
 ---
-/** JSON-LD: MovingCompany (vždy), FAQPage, BreadcrumbList. Recenze záměrně ne (self-serving). */
+/**
+ * JSON-LD (@graph): MovingCompany + WebSite + WebPage vždy, FAQPage a BreadcrumbList podle stránky.
+ * Recenze záměrně ne (self-serving – Google je u vlastních recenzí na vlastním webu nezobrazí a může penalizovat).
+ * Uzly se odkazují přes @id, takže Google ví, že jde o jednu firmu na všech stránkách a ve všech jazycích.
+ */
 import { getImage } from 'astro:assets';
 import { logoImg } from '@/data/images';
 import { company } from '@/data/site';
-import { path, t, type Locale } from '@/i18n/utils';
+import { path, t, type Locale, type RouteKey } from '@/i18n/utils';
 
-interface Props { locale: Locale; faq?: { q: string; a: string }[]; breadcrumb?: { name: string; url: string }[] }
-const { locale, faq, breadcrumb } = Astro.props;
+interface Props {
+  locale: Locale;
+  route: RouteKey;
+  faq?: { q: string; a: string }[];
+  breadcrumb?: { name: string; url: string }[];
+}
+const { locale, route, faq, breadcrumb } = Astro.props;
 const d = t(locale);
 const site = Astro.site ?? new URL(company.url);
 const abs = (p: string) => new URL(p, site).href;
+const origin = new URL('/', site).href.replace(/\/$/, '');
 const logo = await getImage({ src: logoImg, width: 512, format: 'png' });
 const a = company.address;
+const pageUrl = abs(path(route, locale));
+const ogImage = abs(`/og/${route === 'services' ? 'services' : 'home'}-${locale}.jpg`);
+const meta = d.meta[route];
+
+const ORG = `${origin}/#organization`;
+const WEBSITE = `${origin}/#website`;
 
 const org = {
-  '@context': 'https://schema.org',
   '@type': 'MovingCompany',
-  '@id': `${company.url}/#organization`,
+  '@id': ORG,
   name: company.name,
-  alternateName: company.brand,
+  alternateName: [company.brand, 'T&S Transport'],
   url: abs(path('home', locale)),
-  logo: abs(logo.src),
-  image: abs(`/og/og-${locale}.jpg`),
+  logo: { '@type': 'ImageObject', url: abs(logo.src), width: logo.attributes.width ?? 512, height: logo.attributes.height ?? 512 },
+  image: ogImage,
   description: d.schema.description,
+  slogan: d.footer.claim,
   telephone: company.phoneE164,
   email: company.email,
   address: {
@@ -31,6 +47,20 @@ const org = {
     addressLocality: a.city,
     postalCode: a.postalCode,
     addressCountry: a.country,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: company.phoneE164,
+    email: company.email,
+    availableLanguage: ['Czech', 'German', 'English'],
+    areaServed: ['CZ', 'DE', 'EU'],
+    hoursAvailable: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
   },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
@@ -44,27 +74,66 @@ const org = {
     { '@type': 'Place', name: 'European Union' },
   ],
   knowsLanguage: ['cs', 'de', 'en'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: d.nav.services,
+    itemListElement: d.services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.title,
+        description: s.line,
+        url: abs(path('services', locale, s.id)),
+        provider: { '@id': ORG },
+      },
+    })),
+  },
   identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: company.ico },
+  taxID: company.ico,
   vatID: company.dic,
   foundingDate: String(company.foundingYear),
 };
 
-const graph: Record<string, unknown>[] = [org];
+const website = {
+  '@type': 'WebSite',
+  '@id': WEBSITE,
+  url: `${origin}/`,
+  name: company.brand,
+  alternateName: company.name,
+  inLanguage: ['cs', 'de', 'en'],
+  publisher: { '@id': ORG },
+};
+
+const webpage = {
+  '@type': 'WebPage',
+  '@id': `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: meta.title,
+  description: meta.description,
+  inLanguage: d.htmlLang,
+  isPartOf: { '@id': WEBSITE },
+  about: { '@id': ORG },
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+  ...(breadcrumb?.length ? { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } } : {}),
+};
+
+const graph: Record<string, unknown>[] = [org, website, webpage];
 if (faq?.length) {
   graph.push({
-    '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
     inLanguage: d.htmlLang,
+    isPartOf: { '@id': `${pageUrl}#webpage` },
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   });
 }
 if (breadcrumb?.length) {
   graph.push({
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
     itemListElement: breadcrumb.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: abs(b.url) })),
   });
 }
-const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <script type="application/ld+json" set:html={json} />

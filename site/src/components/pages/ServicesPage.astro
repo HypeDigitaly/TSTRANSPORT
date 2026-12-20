@@ -18,7 +18,7 @@ const breadcrumb = [
 ];
 ---
 <BaseLayout locale={locale} route="services" title={d.meta.services.title} description={d.meta.services.description}>
-  <StructuredData slot="head" locale={locale} faq={d.servicesPage.faq} breadcrumb={breadcrumb} />
+  <StructuredData slot="head" locale={locale} route="services" faq={d.servicesPage.faq} breadcrumb={breadcrumb} />
   <main>
   <ServicesHero locale={locale} />
   <Intro locale={locale} />

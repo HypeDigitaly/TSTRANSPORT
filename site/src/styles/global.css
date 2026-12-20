@@ -360,6 +360,8 @@ summary.faq::marker{content:''}
 .ftr-addr{line-height:1.3}
 .ftr-bottom{padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;font-weight:500;color:rgba(255,255,255,.92)}
 .ftr-legal{flex-basis:100%;color:rgba(255,255,255,.8)}
+.ftr-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ftr-legal a:hover{color:#ffffff}
 
 /* --- Služby: Hero --- */
 .shero{position:relative;height:640px;overflow:hidden;background:#031e25;color:#ffffff}
