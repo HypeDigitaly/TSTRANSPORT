@@ -37,7 +37,7 @@ const cs = {
     footerSub: 'Dispečink · Administrativa · Překlady',
   },
   /** Telefon, jak ho čtou zákazníci v dané zemi */
-  phoneDisplay: '608 764 854',
+  phoneDisplay: '+420 608 764 854',
 
   nav: {
     home: 'Úvod',

@@ -497,3 +497,10 @@ picture{display:contents}
   .pts li{grid-template-columns:1fr;gap:4px}
   .sub-ctas .btn,.dtl-actions .btn{width:100%}
 }
+
+/* Telefon s předvolbou +420: v úvodním pásku vždy na jednom řádku, i na úzkých telefonech (320 px) */
+.telemetry .v a[href^="tel:"]{white-space:nowrap}
+@media (max-width:374px){.telemetry .v a[href^="tel:"]{font-size:15px}}
+/* Velké číslo ve výzvě: celé na jednom řádku, velikost podle šířky bloku (číslo je ~6,3× širší než velikost písma) */
+.cta-inner{container-type:inline-size}
+.cta-num{white-space:nowrap;font-size:min(10rem,15.4cqi)}
