@@ -1,0 +1,35 @@
+---
+/** Úvod – Služby: 01 dispečink, 02 administrativa (nahoře), pod nimi doplňkové služby s odkazem na detail. */
+import Img from '@/components/Img.astro';
+import Pane from './Pane.astro';
+import { extraImg } from '@/data/images';
+import { path, t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+const c = d.core;
+---
+<section class="sec core" id="sluzby" aria-labelledby="sv-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker mono rv">{c.kicker}</p>
+      <div class="rv" style="--d:1"><h2 class="h2" id="sv-title">{c.title} <em>{c.titleEm}</em></h2></div>
+    </div>
+    <div class="split">
+      {c.panes.map((p, i) => <Pane locale={locale} pane={p} index={i} />)}
+    </div>
+    <div class="extras rv">
+      <h3 class="extras-head mono">{c.extrasTitle}</h3>
+      <ul>
+        {c.extras.map((x) => (
+          <li class="xcard">
+            <a href={path('services', locale, x.id)} aria-label={`${x.title} – ${c.detailLink}`}>
+              <figure><Img src={extraImg[x.id as keyof typeof extraImg]} alt={x.alt} preset="xcard" /></figure>
+              <div><h4>{x.title}</h4><p>{x.text}</p></div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

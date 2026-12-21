@@ -1,0 +1,81 @@
+---
+/** Hero A2: poster = LCP (<Picture>), video se doplní až po `load` (viz skript níže). */
+import Img from '@/components/Img.astro';
+import Icon from './Icon.astro';
+import { heroPoster } from '@/data/images';
+import { company } from '@/data/site';
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+const h = d.hero;
+const tm = h.telemetry;
+---
+<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+  <div class="hero-media" aria-hidden="true">
+    <Img src={heroPoster} alt="" preset="full" priority />
+    <video data-hero-video muted loop playsinline preload="none" tabindex="-1"></video>
+  </div>
+  <div class="hero-tint" aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-tex" aria-hidden="true"></div>
+
+  <div class="hero-main">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow mono ld" style="--i:0"><span class="dot" aria-hidden="true"></span>{h.eyebrow[0]} <span class="sep">·</span> {h.eyebrow[1]} <span class="sep">·</span> {h.eyebrow[2]}</p>
+        <h1 class="h1" id="hero-title">
+          {h.lines.map((l) => <><span class="l ld" style="--i:1">{l}</span>{' '}</>)}
+          <span class="l l2 ld" style="--i:2">{h.accent}</span>
+        </h1>
+        <p class="hero-sub ld" style="--i:3">{h.sub}</p>
+        <div class="hero-ctas ld" style="--i:4">
+          <a class="btn btn--signal" href="#kontakt">{h.ctaPrimary}<Icon name="down" /></a>
+          <a class="btn btn--ghost" href="#sluzby">{h.ctaSecondary}<Icon name="right" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="telemetry">
+    <ul class="wrap">
+      <li class="ld" style="--i:5"><span class="k mono">{tm.opsK}</span><span class="v"><span class="ok" aria-hidden="true">●</span> {tm.opsV}</span></li>
+      <li class="ld" style="--i:6"><span class="k mono">{tm.langK}</span><span class="v">{tm.langV}</span></li>
+      <li class="ld" style="--i:7"><span class="k mono">{tm.seatK}</span><span class="v">{tm.seatV}</span></li>
+      <li class="ld" style="--i:8"><span class="k mono">{tm.phoneK}</span><span class="v"><a href={company.phoneTel}>{d.phoneDisplay}</a></span></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (v && !reduce && !conn?.saveData) {
+    const start = () => {
+      // m = výřez na výšku (telefon), 1080 = velké / husté obrazovky, 720 = zbytek
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const px = w * Math.min(window.devicePixelRatio || 1, 2);
+      const q = w / h < 0.75 ? 'm' : px > 1400 ? '1080' : '720';
+      for (const [ext, type] of [['webm', 'video/webm'], ['mp4', 'video/mp4']]) {
+        const s = document.createElement('source');
+        s.src = `/video/hero-e3-${q}.${ext}`;
+        s.type = type;
+        v.appendChild(s);
+      }
+      v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+      v.load();
+      v.play()?.catch(() => {});
+      const hero = v.closest('[data-hero]');
+      if (hero && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([en]) => {
+          if (en.isIntersecting) v.play()?.catch(() => {});
+          else v.pause();
+        }).observe(hero);
+      }
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+</script>

@@ -1,5 +1,6 @@
 /**
  * Deutsch (Hauptmarkt). Struktur identisch mit cs.ts (Typ Dict).
+ * SEO: Disposition, Logistik, Verwaltung (Administration), Übersetzung, Dolmetschen.
  */
 import type { Dict } from './cs';
 
@@ -10,176 +11,208 @@ const de: Dict = {
 
   meta: {
     home: {
-      title: 'Umzug & Spedition Tschechien–Deutschland 24/7 | TS Transport',
+      title: 'Disposition, Logistik & Verwaltung CZ–DE | TS Transport',
       description:
-        'Umzüge und Transporte zwischen Tschechien und Deutschland, Verpackung, Lagerung und Fahrzeugimport. TS Transport – 24/7 erreichbar, wir sprechen Deutsch.',
+        'Disposition, Logistik und Verwaltung für Firmen und Spediteure: Tourenplanung, Fahrerkoordination, Rechnungswesen sowie Übersetzen und Dolmetschen Tschechisch ↔ Deutsch. 24/7 erreichbar.',
     },
     services: {
-      title: 'Spedition, Umzug, Lagerung & Fahrzeugimport | TS Transport',
+      title: 'Dispositionsdienste, Logistik & Verwaltung | TS Transport',
       description:
-        'Land-, See- und Luftfracht, Privat- und Firmenumzüge, Verpackung, Lagerung nach Maß sowie Fahrzeugimport und -export. TS Transport aus Teplice – 24/7.',
+        'Disposition und Tourenplanung, Fahrerkoordination, Verwaltung, Rechnungswesen, Übersetzungen und Dolmetschen Tschechisch ↔ Deutsch. Dazu Transport, Umzug, Lagerung und Fahrzeugimport.',
     },
     sitemap: {
       title: 'Seitenübersicht | TS Transport',
-      description: 'Alle Seiten von TS Transport im Überblick: Spedition, Umzug, Verpackung, Lagerung sowie Fahrzeugimport und -export – auf Deutsch, Tschechisch, Englisch.',
+      description:
+        'Alle Seiten von TS Transport im Überblick: Disposition, Logistik, Verwaltung, Übersetzungen und Zusatzleistungen – auf Deutsch, Tschechisch und Englisch.',
     },
     notFound: {
       title: 'Seite nicht gefunden (404) | TS Transport',
-      description:
-        'Die gewünschte Seite existiert leider nicht. Weiter zur Startseite oder zur Übersicht der Leistungen von TS Transport – Spedition, Umzug und Lagerung.',
+      description: 'Die angeforderte Seite existiert nicht. Weiter zur Startseite oder zur Übersicht der Leistungen von TS Transport.',
     },
   },
 
-  phone: {
-    header: '24/7 · +420 608 764 854',
-    cta: '+420 608 764 854',
-    footer: '+420 608 764 854',
+  skip: 'Zum Inhalt springen',
+  logoAlt: 'Logo T&S Transport s.r.o.',
+  brand: {
+    sub: 'Disposition · CZ ↔ DE',
+    footerSub: 'Disposition · Verwaltung · Übersetzungen',
   },
-  supportLang: 'Wir sprechen Deutsch',
-
-  logoAlt: 'T&S Transport s.r.o.',
+  phoneDisplay: '+420 608 764 854',
 
   nav: {
-    home: 'Start',
+    home: 'Startseite',
     services: 'Leistungen',
     howWeWork: 'Ablauf',
     faq: 'FAQ',
     contact: 'Kontakt',
+    mainAria: 'Hauptnavigation',
+    mobileAria: 'Mobile Navigation',
   },
 
   header: {
-    logoAriaHome: 'TS Transport — Startseite',
-    logoAriaOther: 'TS Transport — zur Startseite',
-    mainNavAria: 'Hauptnavigation',
-    cta: 'Kontakt aufnehmen',
-    call: 'Anrufen',
+    logoAriaHome: 'TS Transport – Startseite',
+    logoAriaOther: 'TS Transport – zur Startseite',
+    contactAria: 'Zum Kontakt',
     menuOpen: 'Menü öffnen',
     menuClose: 'Menü schließen',
-    menuTitle: 'Menü',
-    langSwitcherAria: 'Sprache wählen',
+    langAria: 'Sprache der Website',
+    mnavNote: 'Disposition rund um die Uhr · Teplice',
   },
 
-  actions: {
-    call: 'Anrufen',
-    callNonstop: 'Anrufen 24/7',
-    writeEmail: 'E-Mail schreiben',
-    moreAboutService: 'Mehr erfahren',
-    ourServices: 'Unsere Leistungen',
+  hero: {
+    eyebrow: ['T&S Transport', 'Teplice', 'CZ ↔ DE'],
+    lines: ['Disposition, Logistik', 'und Verwaltung.'],
+    accent: 'Rund um die Uhr.',
+    sub: 'Wir planen Touren, steuern Fahrer und erledigen Papiere sowie die Kommunikation mit Partnern in Tschechien und Deutschland. Alles unter einer Nummer.',
+    ctaPrimary: 'Unverbindlich anfragen',
+    ctaSecondary: 'Unsere Leistungen',
+    telemetry: {
+      opsK: 'Betrieb',
+      opsV: '24/7 erreichbar',
+      langK: 'Sprachen',
+      langV: 'Deutsch ↔ Tschechisch',
+      seatK: 'Sitz',
+      seatV: 'Teplice, CZ',
+      phoneK: 'Disposition',
+    },
   },
 
-  services: [
-    {
-      id: 'preprava',
-      n: '01',
-      title: 'Transport & Zustellung',
-      line: 'Regionaler und internationaler Sendungstransport. Die Zustellung erfolgt meist innerhalb von 1–2 Werktagen.',
-      alt: 'Weißer Transporter auf einer Landstraße',
-    },
-    {
-      id: 'stehovani',
-      n: '02',
-      title: 'Umzüge',
-      line: 'Privathaushalte, Firmen und Büros – vom sorgfältigen Verpacken bis zum Transport an den neuen Ort.',
-      alt: 'Umzugshelfer tragen ein Sofa in eine Wohnung',
-    },
-    {
-      id: 'baleni',
-      n: '03',
-      title: 'Ein- & Auspacken',
-      line: 'Wir verpacken und sichern Ihre Sachen sorgfältig, damit sie beim Transport geschützt sind – und packen vor Ort auch wieder aus.',
-      alt: 'Umzugshelfer verpacken Büroausstattung',
-    },
-    {
-      id: 'skladovani',
-      n: '04',
-      title: 'Lagerung & Logistik',
-      line: 'Kurz- und langfristige Lagerung mit moderner Sicherheitstechnik, Kommissionierung und Versandvorbereitung.',
-      alt: 'Modernes Lager mit Hochregalen',
-    },
-    {
-      id: 'vozidla',
-      n: '05',
-      title: 'Fahrzeugimport / -export',
-      line: 'Vom Pkw bis zum schweren Lkw – Zollformalitäten und Verschiffung übernehmen wir für Sie.',
-      alt: 'Autos fahren im Hafen auf ein Schiff',
-    },
-  ],
-
-  home: {
-    hero: {
-      eyebrow: 'Transport ohne Grenzen',
-      title: 'Ihre Sendungen in besten Händen. Pünktlich, schnell, sicher.',
-      videoAlt: 'Transporter und Lkw von TS Transport im täglichen Einsatz',
-    },
-    statement: {
-      label: 'Land · See · Luft',
-      lead: 'Schnell und zuverlässig.',
-      rest: 'In Tschechien, Deutschland und weltweit.',
-      text: 'Transport und Umzug ganz nach Ihren Bedürfnissen – ob ein paar Kilometer oder ans andere Ende der Welt.',
-    },
-    serviceCounter: 'Leistung',
-    servicesStack: {
-      title: 'Komplette Logistik unter einem Dach.',
-      listAria: 'Leistungsübersicht',
-    },
-    steps: {
-      label: 'So arbeiten wir',
-      title: 'Vier Schritte vom Anruf bis vor Ihre Tür',
-      items: [
-        { n: '01', title: 'Kontaktaufnahme', text: 'Melden Sie sich bei uns – wir zeigen Ihnen, wie wir helfen können.', alt: 'Disponent mit Headset' },
-        { n: '02', title: 'Transport buchen', text: 'Einfach und schnell gebucht – genau auf Ihren Bedarf zugeschnitten.', alt: 'Koordinator mit Tablet neben einem Lkw' },
-        { n: '03', title: 'Verpacken', text: 'Professionelle Verpackung Ihrer Wertsachen – mit der Sorgfalt, die sie verdienen.', alt: 'Team verpackt Umzugskartons' },
-        { n: '04', title: 'Transport / Zustellung', text: 'Sicher und effizient – von Tür zu Tür.', alt: 'Übergabe eines Kartons an eine Familie vor dem Haus' },
-      ],
-    },
-    feats: {
-      title: 'Mehr als Transport. Ihr professioneller Partner für eine sorgenfreie Zusammenarbeit.',
-      items: [
-        { title: 'Eigener Fuhrpark', text: 'Lkw und Spezialfahrzeuge, regelmäßig geprüft und gewartet.', alt: 'Reihe weißer Transporter und Lkw auf dem Betriebshof' },
-        { title: 'Sendungsverfolgung', text: 'Moderne Sendungsverfolgung und innovative Technologien.', alt: 'Scannen eines Pakets auf dem Förderband' },
-        { title: 'Versichert & sorgfältig', text: 'Versicherungsschutz bei Schäden oder Verlust – damit Sie beruhigt sein können.', alt: 'Sicherung einer verpackten Matratze im Transporter' },
-        { title: 'Umweltbewusst', text: 'Wir setzen auf ökologische Nachhaltigkeit und umweltschonende Lösungen.', alt: 'Elektrotransporter an der Ladesäule' },
-        { title: 'Nonstop 24/7', text: 'Wir sind Tag und Nacht erreichbar – rufen Sie jederzeit an.', alt: 'Lächelnder Fahrer im Führerhaus eines Transporters' },
-        { title: 'Individuelle Betreuung', text: 'Für jeden Auftrag die passende Lösung – für Unternehmen wie für Privatkunden.', alt: 'Handschlag im Lager' },
-      ],
-    },
-    reviews: {
-      label: 'Bewertungen unserer zufriedenen Kunden',
-      title: 'Wir glauben an harte Arbeit und scheuen keine Mühe. Das Eigentum unserer Kunden transportieren wir sicher und mit Respekt.',
-      items: [
-        {
-          quote:
-            '„TS Transport hat unsere Erwartungen übertroffen! Schnell, professionell und mit viel Liebe zum Detail. Der Umzug verlief völlig stressfrei, und die Kommunikation mit dem Team war einfach hervorragend.“',
-          author: 'Jan Novák · Prag',
-        },
-        {
-          quote:
-            '„Ein besseres Umzugserlebnis kann ich mir nicht vorstellen! TS Transport hat uns bei unserem internationalen Umzug unterstützt. Unsere Wertsachen wurden schonend verpackt und transportiert, und der gesamte Ablauf verlief reibungslos.“',
-          author: 'Lukas Müller · Leipzig',
-        },
-      ],
-      note: 'Die Bewertungen haben wir direkt von unseren Kunden erhalten; ihre Echtheit überprüfen wir nicht.',
-    },
-    faq: [
-      { q: 'Was kostet ein Transport / Umzug?', a: 'Der Preis hängt von der Entfernung, der Menge und Größe der zu transportierenden Gegenstände sowie weiteren Faktoren ab. Für ein genaues Angebot kontaktieren Sie uns bitte mit den Details zu Ihrem Umzug.' },
-      { q: 'Welche Transportarten nutzen Sie?', a: 'Eine Kombination aus Land-, See- und Luftfracht. Die Wahl hängt von Ihren Anforderungen, Terminen und dem Zielort ab.' },
-      { q: 'Bieten Sie auch einen Verpackungsservice an?', a: 'Ja. Unser Team verpackt Ihre Sachen sorgfältig und sichert sie so, dass sie während des Umzugs geschützt sind.' },
-      { q: 'Wie schnell kommt mein Paket an?', a: 'Das hängt von der Entfernung und dem gewählten Service ab. In der Regel stellen wir jedoch innerhalb von 1–2 Werktagen zu.' },
-      { q: 'Haben Sie einen eigenen Fuhrpark?', a: 'Ja – Lkw und Spezialfahrzeuge, die regelmäßig geprüft und gewartet werden, für einen sicheren und zuverlässigen Transport.' },
+  core: {
+    kicker: 'Leistungen',
+    title: 'Disposition und Logistik.',
+    titleEm: 'Verwaltung und Übersetzungen.',
+    tag: 'Hauptleistung',
+    panes: [
+      {
+        id: 'dispecink',
+        no: '01',
+        badge: '24/7',
+        title: 'Dispositionsdienste und Logistik',
+        text: 'Unser Unternehmen ist auf Dispositionsdienste, die Planung und Optimierung von Transportrouten, die Koordination von Fahrern und die effiziente Steuerung täglicher Logistikprozesse spezialisiert.',
+        more: [
+          'Wir übernehmen die Disposition für Sie: Wir planen Touren und Termine, verteilen Aufträge auf Fahrer und Fahrzeuge und behalten laufend im Blick, wo sich die Sendung befindet. Ändert sich etwas, reagieren wir sofort und informieren Sie.',
+          'Die Disposition ist rund um die Uhr besetzt – tagsüber, nachts, am Wochenende und an Feiertagen. Fahrer und Kunden haben eine Nummer, unter der immer jemand erreichbar ist.',
+        ],
+        ticks: [
+          { n: '24/7', b: 'Rund um die Uhr', t: ', Tag und Nacht' },
+          { n: 'GPS', b: 'Sendungsverfolgung', t: ' in Echtzeit' },
+          { n: 'FLT', b: 'Eigener Fuhrpark', t: ', regelmäßig geprüft' },
+        ],
+        cta: 'Disposition anfragen',
+        alt: 'Disponent mit Headset an drei Monitoren mit Europakarte, Route und Fahrzeugstatus',
+        live: 'Disposition online',
+      },
+      {
+        id: 'administrativa',
+        no: '02',
+        badge: 'CZ ↔ DE',
+        title: 'Verwaltung, Übersetzen und Dolmetschen',
+        text: 'Übersetzungs- und Dolmetscherdienste, Übernahme der Verwaltung und Unterstützung der Kommunikation für tschechische und ausländische Unternehmen.',
+        more: [
+          'Wir erledigen Dokumente, Verträge, Meldungen und Nachweise. Wir erstellen und prüfen Rechnungen und bereiten Auswertungen vor, damit Sie Ihre Zahlen im Griff haben.',
+          'Wir übersetzen und dolmetschen zwischen Tschechisch und Deutsch, weitere Sprachen nach Absprache. Wir unterstützen Sie bei der Kommunikation mit Behörden, Partnern und Kunden in Tschechien.',
+        ],
+        ticks: [
+          { n: 'CZ↔DE', b: 'Übersetzen und Dolmetschen', t: ', weitere Sprachen nach Absprache' },
+          { n: 'DOC', b: 'Dokumente', t: ', Verträge, Meldungen und Nachweise' },
+          { n: 'RE', b: 'Rechnungswesen', t: ': Erstellung, Prüfung, Reporting' },
+        ],
+        cta: 'Übersetzung oder Verwaltung anfragen',
+        alt: 'Aktenordner mit den Aufschriften Dispositionsdienste, Logistikkoordination, Übersetzen und Dolmetschen, Verwaltung, Rechnungswesen und Unterstützung für Firmen neben einem Laptop mit dem Logo von T&S Transport und Büchern mit der Aufschrift CZ ↔ DE',
+        live: '',
+      },
     ],
+    extrasTitle: 'Zusätzliche Logistikleistungen',
+    extras: [
+      { id: 'preprava', title: 'Transport', text: 'Regional und international, meist in 1–2 Tagen.', alt: 'Transport und Zustellung von Sendungen' },
+      { id: 'stehovani', title: 'Umzüge', text: 'Privathaushalte, Firmen und Büros.', alt: 'Umzug eines Haushalts' },
+      { id: 'baleni', title: 'Verpackung', text: 'Sicher verpackt für den Weg.', alt: 'Sorgfältiges Verpacken vor dem Transport' },
+      { id: 'skladovani', title: 'Lagerung', text: 'Kurz- und langfristig, mit Kommissionierung.', alt: 'Lagerung und Logistik im Lager' },
+      { id: 'vozidla', title: 'Fahrzeugimport / -export', text: 'Inklusive Zollvorschriften und Seetransport.', alt: 'Import und Export von Fahrzeugen' },
+    ],
+    detailLink: 'Mehr zur Leistung',
+  },
+
+  globe: {
+    kicker: 'Disposition Teplice → Europa',
+    title: 'Disposition und Logistik in ganz Europa.',
+    titleL2: 'Verwaltung auf Deutsch und Tschechisch.',
+    lead: 'Von unserer Disposition in Teplice steuern wir Fahrer auf Touren durch Europa. Verwaltung, Rechnungswesen und Übersetzungen für Partner in Deutschland und Tschechien erledigen wir für Sie.',
+    tagL: ['Disposition', 'Teplice'],
+    tagR: ['Verwaltung', 'CZ ↔ DE'],
+  },
+
+  steps: {
+    kicker: 'Ablauf',
+    title: 'So funktioniert die Disposition:',
+    titleEm: 'von der Anfrage bis zu den Papieren.',
+    stepLabel: 'Schritt',
+    items: [
+      { n: '01', tag: 'Start', title: 'Anfrage', text: 'Sie rufen an oder schreiben uns, was transportiert, geplant oder erledigt werden soll.', alt: 'Kunde telefoniert mit der Disposition und gibt eine Anfrage auf' },
+      { n: '02', tag: 'Plan', title: 'Tourenplanung', text: 'Wir schlagen die optimale Route, Termine und Kapazitäten vor.', alt: 'Disponent zeigt auf einer großen Europakarte die geplante Route' },
+      { n: '03', tag: 'Steuerung', title: 'Koordination', text: 'Die Disposition steuert Fahrer und Fahrzeuge und überwacht den Ablauf in Echtzeit.', alt: 'Koordination von Fahrern und Fahrzeugen aus der Disposition' },
+      { n: '04', tag: 'Ziel', title: 'Zustellung und Papiere', text: 'Die Sendung ist angekommen, Dokumente, Rechnungen und Übersetzungen sind erledigt.', alt: 'Übergabe der Sendung am Ziel' },
+    ],
+  },
+
+  faq: {
+    kicker: 'Häufige Fragen',
+    title: 'Häufige Fragen zu',
+    titleEm: 'Disposition und Verwaltung.',
+    text: 'Keine Antwort gefunden? Die Disposition ist rund um die Uhr erreichbar.',
+    cta: 'Disposition fragen',
+    items: [
+      { q: 'Für wen arbeiten Sie?', a: 'Für Spediteure, Speditions- und Logistikfirmen sowie andere deutsche und tschechische Unternehmen, die Disposition, Verwaltung oder Kommunikation mit Partnern in Tschechien brauchen.' },
+      { q: 'Wie schnell melden Sie sich?', a: 'Die Disposition ist rund um die Uhr telefonisch erreichbar, Tag und Nacht. E-Mails beantworten wir so schnell wie möglich.' },
+      { q: 'Wie schicke ich Ihnen Dokumente zur Übersetzung?', a: 'Senden Sie sie einfach per E-Mail an tstransport@post.cz. Wir melden uns mit Termin und Preis.' },
+      { q: 'Was kostet das?', a: 'Je nach Umfang. Bei Transport und Umzug zählen Entfernung und Menge. Ein genaues Angebot erstellen wir nach einem kurzen Gespräch.' },
+    ],
+  },
+
+  cta: {
+    kicker: 'Disposition · rund um die Uhr',
+    pre: 'Disposition 24/7:',
+    text: 'Für ein genaues Angebot rufen Sie uns an oder schreiben Sie uns, was geplant, transportiert oder erledigt werden soll.',
+    call: 'Disposition anrufen',
+    mail: 'E-Mail schreiben',
+  },
+
+  footer: {
+    about: 'Dispositionsdienste, Verwaltung sowie Übersetzungen Tschechisch ↔ Deutsch. Transport, Umzug und Lagerung als Zusatzleistungen.',
+    contactTitle: 'Kontakt',
+    nonstop: '24/7',
+    companyTitle: 'Firmendaten',
+    firmK: 'Firma',
+    icoK: 'IČO',
+    dicK: 'USt-IdNr.',
+    registryK: 'HR',
+    registry: 'Kreisgericht Ústí nad Labem, {file}',
+    navTitle: 'Navigation',
+    navAria: 'Footer-Navigation',
+    rights: 'Alle Rechte vorbehalten',
+    sitemap: 'Seitenübersicht',
+    backTop: 'TS Transport – nach oben',
   },
 
   servicesPage: {
     hero: {
-      breadcrumbAria: 'Breadcrumb-Navigation',
-      title: 'Logistiklösungen aus einer Hand',
-      text: 'Transport, Umzug, Verpackung, Lagerung sowie Fahrzeugimport und -export – mit individueller Betreuung für jeden Kunden.',
-      alt: 'Lkw mit übergroßer Ladung auf der Autobahn',
+      breadcrumbAria: 'Brotkrümelnavigation',
+      kicker: 'Leistungen · Teplice · CZ ↔ DE',
+      title: 'Dispositionsdienste, Logistik',
+      titleEm: 'und Verwaltung.',
+      text: 'Disposition, Tourenplanung und Fahrerkoordination. Verwaltung, Rechnungswesen, Übersetzen und Dolmetschen zwischen Tschechisch und Deutsch. Dazu Transport, Umzug, Verpackung, Lagerung und Fahrzeugimport.',
+      alt: 'Disponent an Monitoren mit Europakarte und geplanten Routen',
     },
-    intro: {
-      label: 'TS Transport',
-      text: 'Wir sind Ihr Partner für umfassende Logistiklösungen: Paketversand per Land-, See- und Luftfracht, professionelle Umzüge, flexible Lagerung und moderne Sendungsverfolgung. Dabei setzen wir auf individuelle Betreuung, ökologische Nachhaltigkeit und innovative Technologien.',
-      indexAria: 'Leistungsübersicht',
+    main: {
+      kicker: 'Hauptleistungen',
+      title: 'Disposition und Logistik.',
+      titleEm: 'Verwaltung und Übersetzungen.',
+    },
+    extras: {
+      kicker: 'Zusatzleistungen',
+      title: 'Zusätzliche Logistikleistungen:',
+      titleEm: 'Transport, Umzug, Lagerung.',
+      indexAria: 'Übersicht der Zusatzleistungen',
     },
     details: [
       {
@@ -255,49 +288,14 @@ const de: Dict = {
         ],
       },
     ],
-    steps: {
-      label: 'So arbeiten wir',
-      title: 'Vier Schritte vom Anruf bis vor Ihre Tür',
-      items: [
-        { n: '01', title: 'Kontaktaufnahme', text: 'Melden Sie sich bei uns – wir zeigen Ihnen, wie wir helfen können.' },
-        { n: '02', title: 'Transport buchen', text: 'Einfach und schnell gebucht – genau auf Ihren Bedarf zugeschnitten.' },
-        { n: '03', title: 'Verpacken', text: 'Professionelle Verpackung Ihrer Wertsachen – mit der Sorgfalt, die sie verdienen.' },
-        { n: '04', title: 'Transport / Zustellung', text: 'Sicher und effizient – von Tür zu Tür, ganz ohne unnötige Sorgen.' },
-      ],
-    },
     faq: [
-      { q: 'Was kostet ein Transport / Umzug?', a: 'Der Preis hängt von der Entfernung, der Menge und Größe der zu transportierenden Gegenstände sowie weiteren Faktoren ab. Für ein genaues Angebot kontaktieren Sie uns bitte mit den Details zu Ihrem Umzug.' },
-      { q: 'Welche Transportarten nutzen Sie?', a: 'Eine Kombination aus Land-, See- und Luftfracht – so bieten wir in jeder Situation den effizientesten und schnellsten Service. Die Wahl hängt von Ihren Anforderungen, Terminen und dem Zielort ab.' },
-      { q: 'Bieten Sie auch einen Verpackungsservice an?', a: 'Ja. Unser Team verpackt Ihre Sachen sorgfältig und sichert sie so, dass sie während des Umzugs geschützt sind.' },
-      { q: 'Sind Sie auch international tätig?', a: 'Ja, wir arbeiten auch international. Wir unterstützen Sie bei Transport und Umzug – ob Sie um die halbe Welt ziehen oder nur innerhalb des Landes.' },
-      { q: 'Wie schnell kommt mein Paket an?', a: 'Das hängt von der Entfernung und dem gewählten Service ab. In der Regel stellen wir jedoch innerhalb von 1–2 Werktagen zu.' },
-      { q: 'Haben Sie einen eigenen Fuhrpark?', a: 'Ja – Lkw und Spezialfahrzeuge für unterschiedlichste Umzugsanforderungen, regelmäßig geprüft und gewartet.' },
+      { q: 'Was umfasst die Disposition genau?', a: 'Planung und Optimierung von Touren, Verteilung der Aufträge auf Fahrer und Fahrzeuge, Sendungsverfolgung in Echtzeit und Lösung von Änderungen unterwegs. Die Disposition ist rund um die Uhr besetzt.' },
+      { q: 'Können Sie die Verwaltung einer ganzen Firma übernehmen?', a: 'Ja, ganz oder teilweise: Dokumente, Verträge, Meldungen, Nachweise und Rechnungswesen. Den Umfang stimmen wir nach Ihrem Bedarf ab.' },
+      { q: 'Übersetzen Sie auch andere Sprachen als Deutsch?', a: 'Schwerpunkt ist Tschechisch ↔ Deutsch. Weitere Sprachen nach Absprache.' },
+      { q: 'Bieten Sie auch Verpackungsservice an?', a: 'Ja. Unser Team verpackt Ihre Sachen sorgfältig und sichert sie, damit sie bei Transport und Umzug geschützt sind.' },
+      { q: 'Wie lange dauert die Zustellung?', a: 'Das hängt von Entfernung und gewählter Leistung ab. Meist stellen wir innerhalb von 1–2 Werktagen zu.' },
+      { q: 'Haben Sie einen eigenen Fuhrpark?', a: 'Ja – Lkw und Spezialfahrzeuge, regelmäßig geprüft und gewartet.' },
     ],
-  },
-
-  faqSection: {
-    label: 'Häufig gestellte Fragen',
-    title: 'Was Sie uns oft fragen',
-  },
-
-  cta: {
-    label: 'Rufen Sie an – 24/7',
-    text: 'Für ein genaues Angebot kontaktieren Sie uns mit den Details zu Ihrem Umzug oder Ihrer Sendung.',
-    alt: 'Lkw auf der Autobahn in der Abenddämmerung',
-  },
-
-  footer: {
-    hoursLabel: 'Öffnungszeiten',
-    hours: 'Rund um die Uhr · 24/7',
-    seatLabel: 'Firmensitz',
-    phoneLabel: 'Telefon',
-    emailLabel: 'E-Mail',
-    rights: 'Alle Rechte vorbehalten',
-    claim: 'Ihre Sendungen in besten Händen',
-    companyId: 'IČO (Firmen-ID) {ico}',
-    registry: 'Eingetragen im Handelsregister beim Kreisgericht Ústí nad Labem, Aktenzeichen {file}',
-    sitemap: 'Seitenübersicht',
-    footerNavAria: 'Footer-Navigation',
   },
 
   notFound: {
@@ -322,7 +320,8 @@ const de: Dict = {
 
   schema: {
     description:
-      'Regionale und internationale Spedition, Umzüge für Privathaushalte und Firmen, Verpackung, Lagerung sowie Fahrzeugimport und -export. Teplice, 24/7 erreichbar.',
+      'Dispositionsdienste, Logistik und Verwaltung für Firmen und Spediteure: Tourenplanung, Fahrerkoordination, Rechnungswesen, Übersetzen und Dolmetschen Tschechisch ↔ Deutsch. Zusätzlich Transport, Umzug, Lagerung und Fahrzeugimport/-export. Teplice, 24/7.',
+    catalog: 'Leistungen von TS Transport',
   },
 };
 

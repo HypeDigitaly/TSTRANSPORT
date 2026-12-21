@@ -4,23 +4,20 @@ import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 /*
- * `sizes` = šířka, ve které se fotka OPRAVDU vykreslí – ne šířka rámečku. Fotky 16:9 v rámečku na výšku
- * (object-fit: cover) jsou vykreslené mnohem širší než rámeček a boky se oříznou; kdyby `sizes` udávalo
- * jen šířku rámečku, prohlížeč stáhne malou variantu a na mobilu (3× hustota) ji 2–4× roztáhne = rozmazané.
+ * `sizes` = šířka, ve které se fotka OPRAVDU vykreslí (object-fit: cover může fotku vykreslit širší než rámeček).
+ * Mřížka: obsah max. 1320 px, okraj clamp(20px, 4vw, 48px).
  */
 const PRESETS = {
-  /** Přes celou plochu (hero, kontakt): na výšku (telefon) pokrývá 16:9 fotka výšku okna → šířka ≈ 178vh */
+  /** Přes celou plochu (hero, kontakt): na výšku pokrývá 16:9 fotka výšku okna → šířka ≈ 178vh */
   full: { widths: [640, 960, 1280, 1600, 1920, 2560], sizes: '(max-aspect-ratio: 1/1) 178vh, 100vw' },
-  /** Fotky 3:4 v rámečku 4:5: vykreslené na šířku rámečku */
-  card3: { widths: [400, 600, 800, 1000, 1200, 1440], sizes: '(min-width: 1280px) 387px, (min-width: 761px) calc(50vw - 50px), calc(100vw - 40px)' },
-  /** Fotky 16:9 ve stejném rámečku 4:5 jako card3: vykreslené 2,22× šířky rámečku */
-  card3wide: { widths: [480, 640, 800, 1000, 1280, 1600, 1920, 2560], sizes: '(min-width: 1280px) 860px, (min-width: 761px) calc(111vw - 111px), calc(222vw - 89px)' },
-  /** Fotky 16:9 v rámečku 3:4 (Jak pracujeme): vykreslené 2,37× šířky rámečku */
-  card4: { widths: [480, 640, 800, 1000, 1280, 1600, 1920, 2560], sizes: '(min-width: 1280px) 676px, (min-width: 761px) calc(119vw - 119px), calc(237vw - 95px)' },
-  /** Fotky 16:9 v rámečku 4:5 (desktop, 2,22×) / 4:3 (pod 1200 px, 1,33×) */
-  detail: { widths: [480, 720, 960, 1200, 1440, 1920, 2560], sizes: '(min-width: 1200px) 1160px, calc(133vw - 53px)' },
-  /** Karty služeb na Úvodu (ServicesStack): fotka 16:9 o 12 % vyšší než karta, karta je vyšší než široká → šířka ≈ 1,99 × výška karty */
-  stack: { widths: [640, 960, 1280, 1600, 1920, 2560], sizes: '(min-width: 1024px) max(min(58vw, 860px), min(199vh - 520px, 1320px)), max(249vw - 100px, 199vh - 540px)' },
+  /** Hlavní služby 01/02 (dva sloupce, pod 1100 px jeden) */
+  pane: { widths: [480, 640, 800, 960, 1200, 1440, 1672], sizes: '(min-width: 1320px) 590px, (min-width: 1101px) calc(50vw - 70px), calc(100vw - 56px)' },
+  /** Karty doplňkových služeb (5 / 3 / 1 sloupec, na mobilu malý náhled vlevo) */
+  xcard: { widths: [240, 320, 480, 640], sizes: '(min-width: 1101px) 310px, (min-width: 641px) calc(44vw - 20px), 180px' },
+  /** Kroky „Jak pracujeme“ (4 sloupce; pod 1100 px fotka vlevo vedle textu, pod 640 px přes šířku) */
+  stop: { widths: [320, 480, 640, 800, 960], sizes: '(min-width: 1101px) 320px, (min-width: 641px) calc(45vw - 60px), calc(100vw - 100px)' },
+  /** Detail služby na stránce Služby (polovina šířky, pod 1100 px přes šířku) */
+  half: { widths: [480, 640, 800, 960, 1280, 1600], sizes: '(min-width: 1320px) 680px, (min-width: 1101px) 52vw, calc(100vw - 40px)' },
 } as const;
 /** Kvalita AVIF/WebP. Výchozí AVIF (50) maže jemné detaily – 70 je ostré a pořád malé. */
 const QUALITY = 70;
@@ -30,11 +27,10 @@ interface Props {
   alt: string;
   preset: keyof typeof PRESETS;
   class?: string;
+  style?: string;
   priority?: boolean;
-  /** Animace při scrollu (viz src/scripts/motion.ts), např. "bg" pro obrázek přes celou šířku. */
-  reveal?: string;
 }
-const { src, alt, preset, class: cls, priority = false, reveal } = Astro.props;
+const { src, alt, preset, class: cls, style, priority = false } = Astro.props;
 const p = PRESETS[preset];
 const widths: number[] = p.widths.filter((w) => w <= src.width);
 if (!widths.includes(src.width) && src.width < p.widths[p.widths.length - 1]) widths.push(src.width);
@@ -48,8 +44,8 @@ if (!widths.includes(src.width) && src.width < p.widths[p.widths.length - 1]) wi
   sizes={p.sizes}
   quality={QUALITY}
   class={cls}
+  style={style}
   loading={priority ? 'eager' : 'lazy'}
   decoding={priority ? 'sync' : 'async'}
   fetchpriority={priority ? 'high' : undefined}
-  data-reveal={reveal}
 />

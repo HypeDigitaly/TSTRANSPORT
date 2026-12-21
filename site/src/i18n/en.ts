@@ -10,36 +10,33 @@ const en: Dict = {
 
   meta: {
     home: {
-      title: 'Removals & Freight Czech Republic, 24/7 | TS Transport',
+      title: 'Dispatch, Logistics & Administration CZ–DE | TS Transport',
       description:
-        'Home and office removals, freight across the Czech Republic, Germany and Europe, packing, storage and vehicle import & export. Call 24/7: +420 608 764 854.',
+        'Dispatch services, logistics and administration for companies and hauliers: route planning, driver coordination, invoicing, plus Czech ↔ German translation and interpreting. Non-stop 24/7.',
     },
     services: {
-      title: 'Freight, Removals, Storage & Vehicle Import | TS Transport',
+      title: 'Dispatch Services, Logistics & Administration | TS Transport',
       description:
-        'Road, sea and air freight, home & office removals, international moves, packing, flexible storage and vehicle import & export. Teplice, Czech Republic, 24/7.',
+        'Dispatch and route planning, driver coordination, administration, invoicing, Czech ↔ German translation and interpreting. Plus freight transport, removals, storage and vehicle import.',
     },
     sitemap: {
       title: 'Sitemap | TS Transport',
-      description: 'All pages and sections of the TS Transport website: freight transport, removals, packing, storage and vehicle import & export – in English, Czech and German.',
+      description:
+        'Every page and section of the TS Transport website: dispatch, logistics, administration, translation and additional services – in English, Czech and German.',
     },
     notFound: {
       title: 'Page not found (404) | TS Transport',
-      description:
-        'Sorry, this page does not exist. Head back to the TS Transport home page or browse our freight transport, removals, storage and vehicle import services.',
+      description: 'The page you requested does not exist. Head to the home page or browse the TS Transport services.',
     },
   },
 
-  /** Phone as displayed in the hero header and CTA – international format. */
-  phone: {
-    header: '24/7 · +420 608 764 854',
-    cta: '+420 608 764 854',
-    footer: '+420 608 764 854',
+  skip: 'Skip to content',
+  logoAlt: 'T&S Transport s.r.o. logo',
+  brand: {
+    sub: 'Dispatch · CZ ↔ DE',
+    footerSub: 'Dispatch · Administration · Translation',
   },
-  /** Support language label shown next to the phone number. */
-  supportLang: 'We speak English',
-
-  logoAlt: 'T&S Transport s.r.o.',
+  phoneDisplay: '+420 608 764 854',
 
   nav: {
     home: 'Home',
@@ -47,146 +44,175 @@ const en: Dict = {
     howWeWork: 'How we work',
     faq: 'FAQ',
     contact: 'Contact',
+    mainAria: 'Main navigation',
+    mobileAria: 'Mobile navigation',
   },
 
   header: {
-    logoAriaHome: 'TS Transport — home',
-    logoAriaOther: 'TS Transport — home page',
-    mainNavAria: 'Main navigation',
-    cta: 'Contact us',
-    call: 'Call us',
+    logoAriaHome: 'TS Transport – home',
+    logoAriaOther: 'TS Transport – go to home page',
+    contactAria: 'Go to contact',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
-    menuTitle: 'Menu',
-    langSwitcherAria: 'Select language',
+    langAria: 'Website language',
+    mnavNote: 'Non-stop dispatch · Teplice',
   },
 
-  /** Shared button labels */
-  actions: {
-    call: 'Call us',
-    callNonstop: 'Call 24/7',
-    writeEmail: 'Send an e-mail',
-    moreAboutService: 'More about this service',
-    ourServices: 'Our services',
+  hero: {
+    eyebrow: ['T&S Transport', 'Teplice', 'CZ ↔ DE'],
+    lines: ['Dispatch, logistics', 'and administration.'],
+    accent: 'Non-stop 24/7.',
+    sub: 'We plan routes, run drivers and handle paperwork and communication with partners in the Czech Republic and Germany. All on one phone number.',
+    ctaPrimary: 'Get a free quote',
+    ctaSecondary: 'Our services',
+    telemetry: {
+      opsK: 'Operation',
+      opsV: 'Non-stop 24/7',
+      langK: 'Languages',
+      langV: 'Czech ↔ German',
+      seatK: 'Based in',
+      seatV: 'Teplice, CZ',
+      phoneK: 'Dispatch',
+    },
   },
 
-  /** Five services – shared IDs, titles and taglines (Home) */
-  services: [
-    {
-      id: 'preprava',
-      n: '01',
-      title: 'Transport & Delivery',
-      line: 'Local and international shipping. Most deliveries arrive within 1–2 working days.',
-      alt: 'White van driving along a country road',
-    },
-    {
-      id: 'stehovani',
-      n: '02',
-      title: 'Removals',
-      line: 'Homes, businesses and offices – from careful packing to transport to your new address.',
-      alt: 'Removal men carrying a sofa into a flat',
-    },
-    {
-      id: 'baleni',
-      n: '03',
-      title: 'Packing & Unpacking',
-      line: 'We pack and secure your belongings carefully so they stay protected in transit – and unpack them on arrival.',
-      alt: 'Removal team packing office equipment',
-    },
-    {
-      id: 'skladovani',
-      n: '04',
-      title: 'Storage & Logistics',
-      line: 'Short- and long-term storage with modern security, order picking and shipment preparation.',
-      alt: 'Modern warehouse with high racking',
-    },
-    {
-      id: 'vozidla',
-      n: '05',
-      title: 'Vehicle Import / Export',
-      line: 'From cars to heavy goods vehicles – we handle customs regulations and shipping for you.',
-      alt: 'Cars driving onto a ship in a port',
-    },
-  ],
-
-  home: {
-    hero: {
-      eyebrow: 'Transport without borders',
-      title: 'Your shipments in the best hands. Precise, fast, secure.',
-      videoAlt: 'TS Transport vans and lorries in everyday operation',
-    },
-    statement: {
-      label: 'Road · sea · air freight',
-      lead: 'Fast and reliable.',
-      rest: 'At home and around the world.',
-      text: 'Transport and removals tailored to your needs – from a short hop to the other side of the world.',
-    },
-    /** “Service 01 / 05” */
-    serviceCounter: 'Service',
-    servicesStack: {
-      title: 'Complete logistics under one roof.',
-      listAria: 'Service overview',
-    },
-    steps: {
-      label: 'How we work',
-      title: 'Four steps from phone call to doorstep',
-      items: [
-        { n: '01', title: 'Get in touch', text: 'Contact us and find out how we can help you.', alt: 'Dispatcher wearing a headset' },
-        { n: '02', title: 'Book your transport', text: 'Quick and simple booking, tailored exactly to your needs.', alt: 'Coordinator with a tablet next to a lorry' },
-        { n: '03', title: 'Packing', text: 'Professional packing of your valuables with the care they deserve.', alt: 'Team packing boxes' },
-        { n: '04', title: 'Transport / Delivery', text: 'Safe and efficient – from door to door.', alt: 'Handing a box to a family outside their house' },
-      ],
-    },
-    feats: {
-      title: 'More than transport. A professional partner for worry-free cooperation.',
-      items: [
-        { title: 'Our own fleet', text: 'Lorries and specialist vehicles, regularly inspected and maintained.', alt: 'Row of white vans and lorries in a yard' },
-        { title: 'Shipment tracking', text: 'Modern shipment tracking and innovative technology.', alt: 'Scanning a parcel on a conveyor belt' },
-        { title: 'Insurance & care', text: 'Insurance against damage or loss, for your peace of mind.', alt: 'Strapping a wrapped mattress inside a van' },
-        { title: 'Sustainability', text: 'We care about sustainability and eco-friendly solutions.', alt: 'Electric van at a charging point' },
-        { title: 'Non-stop 24/7', text: 'We are available day and night – call us any time.', alt: 'Smiling driver in a van cab' },
-        { title: 'Personal approach', text: 'We tailor the solution to every job – for businesses and households alike.', alt: 'Handshake in a warehouse' },
-      ],
-    },
-    reviews: {
-      label: 'Reviews from our satisfied customers',
-      title: 'We believe in hard work and spare no effort. We transport our customers’ belongings safely and with respect.',
-      items: [
-        {
-          quote:
-            '“TS Transport exceeded our expectations! They are fast, professional and pay close attention to every detail. The move was stress-free and communication with the team was absolutely brilliant.”',
-          author: 'Jan Novák · Prague',
-        },
-        {
-          quote:
-            '“I couldn’t imagine a better moving experience! TS Transport helped us with our international move. They carefully packed and transported our valuables and made sure the whole process ran smoothly.”',
-          author: 'Lukas Müller · Leipzig',
-        },
-      ],
-      note: 'We received these reviews directly from our customers; we do not verify their authenticity.',
-    },
-    faq: [
-      { q: 'How much does transport / a removal cost?', a: 'The price depends on the distance, the number and size of the items being transported and other factors. For an accurate quote, contact us with the details of your move.' },
-      { q: 'Which modes of transport do you use?', a: 'A combination of road, sea and air freight. The choice depends on your needs, deadlines and destination.' },
-      { q: 'Do you also offer packing services?', a: 'Yes. Our team will carefully pack your belongings and secure them so they stay protected during the move.' },
-      { q: 'How long will my parcel take to arrive?', a: 'It depends on the distance and the service you choose. In most cases, however, we deliver within 1–2 working days.' },
-      { q: 'Do you have your own fleet?', a: 'Yes – lorries and specialist vehicles, regularly inspected and maintained for safe and reliable transport.' },
+  core: {
+    kicker: 'Services',
+    title: 'Dispatch and logistics.',
+    titleEm: 'Administration and translation.',
+    tag: 'Core service',
+    panes: [
+      {
+        id: 'dispecink',
+        no: '01',
+        badge: 'Non-stop',
+        title: 'Dispatch services and logistics',
+        text: 'Our company specialises in dispatch services, planning and optimising transport routes, coordinating drivers and managing day-to-day logistics processes efficiently.',
+        more: [
+          'We take dispatch off your hands: we plan routes and schedules, assign jobs to drivers and vehicles and keep track of where each shipment is. When something changes, we deal with it straight away and let you know.',
+          'Dispatch runs non-stop – day and night, weekends and public holidays. Drivers and customers have one number where someone always answers.',
+        ],
+        ticks: [
+          { n: '24/7', b: 'Non-stop', t: ', day and night' },
+          { n: 'GPS', b: 'Shipment tracking', t: ' in real time' },
+          { n: 'FLT', b: 'Own fleet', t: ', regularly inspected' },
+        ],
+        cta: 'Request dispatch',
+        alt: 'Dispatcher with a headset at three monitors showing a map of Europe, a route and vehicle status',
+        live: 'Dispatch online',
+      },
+      {
+        id: 'administrativa',
+        no: '02',
+        badge: 'CZ ↔ DE',
+        title: 'Administration, translation and interpreting',
+        text: 'Translation and interpreting services, administrative support and help with communication for Czech and international companies.',
+        more: [
+          'We handle documents, contracts, reports and records. We prepare and check invoices and put together summaries so you stay on top of the numbers.',
+          'We translate and interpret between Czech and German, other languages on request. We help with communication with authorities, partners and customers in both countries.',
+        ],
+        ticks: [
+          { n: 'CZ↔DE', b: 'Translation and interpreting', t: ', other languages on request' },
+          { n: 'DOC', b: 'Documents', t: ', contracts, reports and records' },
+          { n: 'INV', b: 'Invoicing', t: ': preparation, checks, reporting' },
+        ],
+        cta: 'Request translation or admin',
+        alt: 'Binders labelled Dispatch services, Logistics coordination, Translation and interpreting, Administration, Invoicing and Business support next to a laptop with the T&S Transport logo and books marked CZ ↔ DE',
+        live: '',
+      },
     ],
+    extrasTitle: 'Additional logistics services',
+    extras: [
+      { id: 'preprava', title: 'Freight transport', text: 'Local and international, usually within 1–2 days.', alt: 'Transport and delivery of shipments' },
+      { id: 'stehovani', title: 'Removals', text: 'Homes, businesses and offices.', alt: 'Home removal' },
+      { id: 'baleni', title: 'Packing', text: 'Packed and secured for the journey.', alt: 'Careful packing before transport' },
+      { id: 'skladovani', title: 'Storage', text: 'Short and long term, with order picking.', alt: 'Storage and logistics in a warehouse' },
+      { id: 'vozidla', title: 'Vehicle import / export', text: 'Including customs rules and sea freight.', alt: 'Vehicle import and export' },
+    ],
+    detailLink: 'More about this service',
+  },
+
+  globe: {
+    kicker: 'Dispatch Teplice → Europe',
+    title: 'Dispatch and logistics across Europe.',
+    titleL2: 'Administration in Czech and German.',
+    lead: 'From our dispatch centre in Teplice we run drivers on routes across Europe. We handle administration, invoicing and translation for partners in the Czech Republic and Germany.',
+    tagL: ['Dispatch', 'Teplice'],
+    tagR: ['Administration', 'CZ ↔ DE'],
+  },
+
+  steps: {
+    kicker: 'How we work',
+    title: 'How dispatch works:',
+    titleEm: 'from enquiry to paperwork.',
+    stepLabel: 'Step',
+    items: [
+      { n: '01', tag: 'Start', title: 'Enquiry', text: 'Call or write to tell us what you need transported, planned or handled.', alt: 'Customer on the phone with dispatch placing an enquiry' },
+      { n: '02', tag: 'Plan', title: 'Route planning', text: 'We propose the best route, schedule and capacity.', alt: 'Dispatcher pointing out the planned route on a large map of Europe' },
+      { n: '03', tag: 'Control', title: 'Coordination', text: 'Dispatch runs drivers and vehicles and monitors progress in real time.', alt: 'Coordinating drivers and vehicles from dispatch' },
+      { n: '04', tag: 'Goal', title: 'Delivery and paperwork', text: 'The shipment has arrived; documents, invoices and translations are done.', alt: 'Handing over the shipment at its destination' },
+    ],
+  },
+
+  faq: {
+    kicker: 'FAQ',
+    title: 'Common questions about',
+    titleEm: 'dispatch and administration.',
+    text: 'Didn’t find your answer? Dispatch is on the phone non-stop.',
+    cta: 'Ask dispatch',
+    items: [
+      { q: 'Who do you work for?', a: 'Hauliers, forwarding and logistics companies and other Czech and international businesses that need dispatch, administration or communication with partners in Germany and the Czech Republic.' },
+      { q: 'How quickly will you get back to me?', a: 'Dispatch answers the phone non-stop, day and night. We reply to e-mails as soon as we can.' },
+      { q: 'How do I send you documents for translation?', a: 'Just e-mail them to tstransport@post.cz. We will get back to you with a deadline and a price.' },
+      { q: 'How much does it cost?', a: 'It depends on the scope. For transport and removals, distance and volume matter most. We will prepare an exact quote after a short call.' },
+    ],
+  },
+
+  cta: {
+    kicker: 'Dispatch line · non-stop',
+    pre: 'Non-stop dispatch:',
+    text: 'For an exact quote, call or write to us with what you need planned, transported or handled.',
+    call: 'Call dispatch',
+    mail: 'Send an e-mail',
+  },
+
+  footer: {
+    about: 'Dispatch services, administration and Czech ↔ German translation. Freight transport, removals and storage as additional services.',
+    contactTitle: 'Contact',
+    nonstop: '24/7',
+    companyTitle: 'Company details',
+    firmK: 'Company',
+    icoK: 'Company ID',
+    dicK: 'VAT',
+    registryK: 'Register',
+    registry: 'Regional Court in Ústí nad Labem, {file}',
+    navTitle: 'Navigation',
+    navAria: 'Footer navigation',
+    rights: 'All rights reserved',
+    sitemap: 'Sitemap',
+    backTop: 'TS Transport – back to top',
   },
 
   servicesPage: {
     hero: {
       breadcrumbAria: 'Breadcrumb',
-      title: 'Complete logistics solutions',
-      text: 'Transport, removals, packing, storage and vehicle import & export – with a personal approach to every customer.',
-      alt: 'Lorry carrying an oversized load on a motorway',
+      kicker: 'Services · Teplice · CZ ↔ DE',
+      title: 'Dispatch services, logistics',
+      titleEm: 'and administration.',
+      text: 'Dispatch, route planning and driver coordination. Administration, invoicing, translation and interpreting between Czech and German. Plus freight transport, removals, packing, storage and vehicle import.',
+      alt: 'Dispatcher at monitors showing a map of Europe with planned routes',
     },
-    intro: {
-      label: 'TS Transport',
-      text: 'We are your partner for complete logistics solutions: road, sea and air parcel transport, professional removals, flexible storage and modern shipment tracking. We focus on a personal approach, environmental sustainability and innovative technology.',
-      indexAria: 'Services overview',
+    main: {
+      kicker: 'Core services',
+      title: 'Dispatch and logistics.',
+      titleEm: 'Administration and translation.',
     },
-    /** Service details in order 01–05 (same IDs as `services`) */
+    extras: {
+      kicker: 'Additional services',
+      title: 'Additional logistics services:',
+      titleEm: 'transport, removals, storage.',
+      indexAria: 'Overview of additional services',
+    },
     details: [
       {
         id: 'preprava',
@@ -261,50 +287,14 @@ const en: Dict = {
         ],
       },
     ],
-    steps: {
-      label: 'How we work',
-      title: 'Four steps from phone call to doorstep',
-      items: [
-        { n: '01', title: 'Get in touch', text: 'Contact us and find out how we can help you.' },
-        { n: '02', title: 'Book your transport', text: 'Quick and simple booking, tailored exactly to your needs.' },
-        { n: '03', title: 'Packing', text: 'Professional packing of your valuables with the care they deserve.' },
-        { n: '04', title: 'Transport / Delivery', text: 'Safe and efficient – from door to door, without any unnecessary hassle.' },
-      ],
-    },
     faq: [
-      { q: 'How much does transport / a removal cost?', a: 'The price depends on the distance, the number and size of the items being transported and other factors. For an accurate quote, contact us with the details of your move.' },
-      { q: 'Which modes of transport do you use?', a: 'A combination of road, sea and air freight, so that we can provide the most efficient and fastest service for every situation. The choice depends on your needs, deadlines and destination.' },
-      { q: 'Do you also offer packing services?', a: 'Yes. Our team will carefully pack your belongings and secure them so they stay protected during the move.' },
-      { q: 'Do you also operate internationally?', a: 'Yes, we also work internationally. We can help with your transport and removal, whether you are moving across the world or just within the country.' },
-      { q: 'How long will my parcel take to arrive?', a: 'It depends on the distance and the service you choose. In most cases, however, we deliver within 1–2 working days.' },
-      { q: 'Do you have your own fleet?', a: 'Yes – lorries and specialist vehicles for a wide range of removal needs, regularly inspected and maintained.' },
+      { q: 'What exactly does dispatch include?', a: 'Planning and optimising routes, assigning jobs to drivers and vehicles, real-time shipment tracking and handling changes on the road. Dispatch runs non-stop.' },
+      { q: 'Can you take over a whole company’s administration?', a: 'Yes, all of it or just part: documents, contracts, reports, records and invoicing. We agree the scope based on what you need.' },
+      { q: 'Do you translate languages other than German?', a: 'Our focus is Czech ↔ German. Other languages are available on request.' },
+      { q: 'Do you also offer packing?', a: 'Yes. Our team packs your belongings carefully and secures them so they are protected during transport and removals.' },
+      { q: 'How long does delivery take?', a: 'It depends on the distance and the service. We usually deliver within 1–2 working days.' },
+      { q: 'Do you have your own fleet?', a: 'Yes – lorries and special vehicles, regularly inspected and maintained.' },
     ],
-  },
-
-  faqSection: {
-    label: 'Frequently asked questions',
-    title: 'What you ask us',
-  },
-
-  cta: {
-    label: 'Call us 24/7',
-    text: 'For an accurate quote, contact us with the details of your move or shipment.',
-    alt: 'Lorry on a motorway at dusk',
-  },
-
-  footer: {
-    hoursLabel: 'Opening hours',
-    hours: 'Non-stop 24/7',
-    seatLabel: 'Registered office',
-    phoneLabel: 'Phone',
-    emailLabel: 'E-mail',
-    rights: 'All rights reserved',
-    claim: 'Your shipments in the best hands',
-    /** {ico} and {file} are filled in from data/site.ts */
-    companyId: 'Company ID (IČO) {ico}',
-    registry: 'Registered in the Commercial Register of the Regional Court in Ústí nad Labem, file no. {file}',
-    sitemap: 'Sitemap',
-    footerNavAria: 'Footer navigation',
   },
 
   notFound: {
@@ -329,7 +319,8 @@ const en: Dict = {
 
   schema: {
     description:
-      'Local and international freight transport, home and business removals, packing, storage and vehicle import & export. Teplice, Czech Republic, non-stop 24/7.',
+      'Dispatch services, logistics and administration for companies and hauliers: route planning, driver coordination, invoicing, Czech ↔ German translation and interpreting. Also freight transport, removals, storage and vehicle import & export. Teplice, Czech Republic, non-stop 24/7.',
+    catalog: 'TS Transport services',
   },
 };
 

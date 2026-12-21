@@ -1,0 +1,25 @@
+---
+/** Kontakt: velké číslo dispečinku + tlačítka. Cíl všech „Kontakt“ odkazů (#kontakt). */
+import Img from '@/components/Img.astro';
+import Icon from './Icon.astro';
+import { ctaImg } from '@/data/images';
+import { company } from '@/data/site';
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+---
+<section class="cta" id="kontakt" aria-labelledby="cta-title">
+  <div class="cta-bg"><Img src={ctaImg} alt="" preset="full" /></div>
+  <div class="wrap">
+    <div class="cta-inner rv">
+      <p class="kicker mono"><span class="dot" aria-hidden="true"></span>{d.cta.kicker}</p>
+      <h2 id="cta-title"><span class="cta-pre">{d.cta.pre}</span> <br /><a class="cta-num" href={company.phoneTel}>{d.phoneDisplay}</a></h2>
+      <p class="cta-text">{d.cta.text}</p>
+      <div class="cta-btns">
+        <a class="btn btn--signal" href={company.phoneTel}><Icon name="phone" />{d.cta.call}</a>
+        <a class="btn btn--ghost" href={`mailto:${company.email}`}><Icon name="mail" />{d.cta.mail}</a>
+      </div>
+    </div>
+  </div>
+</section>

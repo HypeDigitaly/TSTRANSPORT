@@ -1,6 +1,6 @@
 ---
 /**
- * JSON-LD (@graph): MovingCompany + WebSite + WebPage vždy, FAQPage a BreadcrumbList podle stránky.
+ * JSON-LD (@graph): ProfessionalService + WebSite + WebPage vždy, FAQPage a BreadcrumbList podle stránky.
  * Recenze záměrně ne (self-serving – Google je u vlastních recenzí na vlastním webu nezobrazí a může penalizovat).
  * Uzly se odkazují přes @id, takže Google ví, že jde o jednu firmu na všech stránkách a ve všech jazycích.
  */
@@ -30,7 +30,7 @@ const ORG = `${origin}/#organization`;
 const WEBSITE = `${origin}/#website`;
 
 const org = {
-  '@type': 'MovingCompany',
+  '@type': 'ProfessionalService',
   '@id': ORG,
   name: company.name,
   alternateName: [company.brand, 'T&S Transport'],
@@ -38,7 +38,6 @@ const org = {
   logo: { '@type': 'ImageObject', url: abs(logo.src), width: logo.attributes.width ?? 512, height: logo.attributes.height ?? 512 },
   image: ogImage,
   description: d.schema.description,
-  slogan: d.footer.claim,
   telephone: company.phoneE164,
   email: company.email,
   address: {
@@ -76,13 +75,13 @@ const org = {
   knowsLanguage: ['cs', 'de', 'en'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: d.nav.services,
-    itemListElement: d.services.map((s) => ({
+    name: d.schema.catalog,
+    itemListElement: [...d.core.panes, ...d.core.extras].map((s) => ({
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
         name: s.title,
-        description: s.line,
+        description: s.text,
         url: abs(path('services', locale, s.id)),
         provider: { '@id': ORG },
       },

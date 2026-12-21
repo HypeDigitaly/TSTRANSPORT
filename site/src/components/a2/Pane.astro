@@ -1,0 +1,32 @@
+---
+/** Hlavní služba 01 / 02 (dispečink, administrativa). `full` = stránka Služby (rozšířený text). */
+import Img from '@/components/Img.astro';
+import Icon from './Icon.astro';
+import { paneImg } from '@/data/images';
+import { t, type Locale } from '@/i18n/utils';
+type PaneData = ReturnType<typeof t>['core']['panes'][number];
+interface Props { locale: Locale; pane: PaneData; index: number; full?: boolean }
+const { locale, pane: p, index, full = false } = Astro.props;
+const d = t(locale);
+const img = paneImg[p.id as keyof typeof paneImg];
+const tid = `pane-${p.id}`;
+---
+<article class="pane rv" id={full ? p.id : undefined} style={index ? `--d:${index * 2}` : undefined} aria-labelledby={tid}>
+  <div class="pane-fig">
+    <div class="frame">
+      <Img src={img} alt={p.alt} preset="pane" class={index === 0 ? 'zoom' : undefined} />
+      {p.live && <span class="scan" aria-hidden="true"></span>}
+      {p.live && <span class="live mono" aria-hidden="true"><span class="dot"></span>{p.live}</span>}
+    </div>
+  </div>
+  <div class="pane-body">
+    <p class="pane-tag mono"><span><b>{p.no}</b> / {d.core.tag}</span><span>{p.badge}</span></p>
+    <h3 class="h3" id={tid}>{p.title}</h3>
+    <p>{p.text}</p>
+    {full && <div class="pane-more">{p.more.map((m) => <p>{m}</p>)}</div>}
+    <ul class="ticks">
+      {p.ticks.map((k) => <li><span class="n">{k.n}</span><span><b>{k.b}</b>{k.t}</span></li>)}
+    </ul>
+    <div class="pane-actions"><a class="btn btn--signal btn--sm" href="#kontakt">{p.cta}<Icon name="down" /></a></div>
+  </div>
+</article>

@@ -1,0 +1,90 @@
+---
+/** Stránka Služby: hlavní služby 01/02 v plném rozsahu, pak detail doplňkových služeb (ID = cíle přesměrování ze starého webu). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StructuredData from '@/components/StructuredData.astro';
+import Img from '@/components/Img.astro';
+import SubHero from '../SubHero.astro';
+import Pane from '../Pane.astro';
+import Icon from '../Icon.astro';
+import Steps from '../Steps.astro';
+import Faq from '../Faq.astro';
+import Cta from '../Cta.astro';
+import { extraImg, servicesHeroImg } from '@/data/images';
+import { company } from '@/data/site';
+import { path, t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+const sp = d.servicesPage;
+const home = path('home', locale);
+const breadcrumb = [
+  { name: d.nav.home, url: home },
+  { name: d.nav.services, url: path('services', locale) },
+];
+---
+<BaseLayout locale={locale} route="services" title={d.meta.services.title} description={d.meta.services.description}>
+  <StructuredData slot="head" locale={locale} route="services" faq={sp.faq} breadcrumb={breadcrumb} />
+  <SubHero
+    locale={locale}
+    crumbs={[{ name: d.nav.home, href: home }, { name: d.nav.services }]}
+    kicker={sp.hero.kicker}
+    title={sp.hero.title}
+    titleEm={sp.hero.titleEm}
+    text={sp.hero.text}
+    img={servicesHeroImg}
+    alt={sp.hero.alt}
+  >
+    <div class="sub-ctas ld" style="--i:3">
+      <a class="btn btn--signal" href="#kontakt">{d.hero.ctaPrimary}<Icon name="down" /></a>
+      <a class="btn btn--ghost" href="#doplnkove">{sp.extras.kicker}<Icon name="down" /></a>
+    </div>
+  </SubHero>
+
+  <section class="sec core" id="hlavni" aria-labelledby="main-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono rv">{sp.main.kicker}</p>
+        <div class="rv" style="--d:1"><h2 class="h2" id="main-title">{sp.main.title} <em>{sp.main.titleEm}</em></h2></div>
+      </div>
+      <div class="split">
+        {d.core.panes.map((p, i) => <Pane locale={locale} pane={p} index={i} full />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec extras-sec" id="doplnkove" aria-labelledby="extras-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono rv">{sp.extras.kicker}</p>
+        <div class="rv" style="--d:1"><h2 class="h2" id="extras-title">{sp.extras.title} <em>{sp.extras.titleEm}</em></h2></div>
+      </div>
+      <nav class="xidx rv" aria-label={sp.extras.indexAria}>
+        {sp.details.map((x, i) => <a href={`#${x.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{x.title}</a>)}
+      </nav>
+      {sp.details.map((x, i) => (
+        <article class="dtl" id={x.id} aria-labelledby={`${x.id}-title`}>
+          <div class="dtl-fig rv">
+            <Img src={extraImg[x.id as keyof typeof extraImg]} alt={x.alt} preset="half" />
+            <span class="no mono" aria-hidden="true">{String(i + 1).padStart(2, '0')} / 05</span>
+          </div>
+          <div class="dtl-body rv" style="--d:1">
+            <p class="kicker mono">{sp.extras.kicker} · {String(i + 1).padStart(2, '0')}</p>
+            <h3 class="h3" id={`${x.id}-title`}>{x.title}</h3>
+            {x.paragraphs.map((p) => <p>{p}</p>)}
+            <ul class="pts">
+              {x.points.map((pt) => <li><span class="k">{pt.k}</span><span class="v">{pt.v}</span></li>)}
+            </ul>
+            <div class="dtl-actions">
+              <a class="btn btn--signal btn--sm" href={company.phoneTel}><Icon name="phone" />{d.cta.call}</a>
+              <a class="btn btn--ghost btn--sm" href={`mailto:${company.email}`}><Icon name="mail" />{d.cta.mail}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Steps locale={locale} />
+  <Faq locale={locale} items={sp.faq} />
+  <Cta locale={locale} />
+</BaseLayout>

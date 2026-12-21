@@ -1,0 +1,25 @@
+---
+/** FAQ (otevírání/zavírání animuje scripts/a2.ts). */
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale; items: { q: string; a: string }[] }
+const { locale, items } = Astro.props;
+const d = t(locale);
+---
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-side rv">
+      <p class="kicker mono">{d.faq.kicker}</p>
+      <h2 class="h2" id="faq-title">{d.faq.title} <em>{d.faq.titleEm}</em></h2>
+      <p>{d.faq.text}</p>
+      <a class="btn btn--ghost btn--sm" href="#kontakt">{d.faq.cta}</a>
+    </div>
+    <div class="qa rv" style="--d:1">
+      {items.map((f, i) => (
+        <details open={i === 0}>
+          <summary><span class="q">Q.{String(i + 1).padStart(2, '0')}</span><span>{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
+          <p class="ans">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

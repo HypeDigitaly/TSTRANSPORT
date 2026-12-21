@@ -1,0 +1,15 @@
+---
+/** Přepínač jazyků: obyčejné odkazy (fungují i bez JS); a2.ts z nich udělá přepnutí bez načtení stránky. */
+import { LOCALES, t, type Locale } from '@/i18n/utils';
+import { switcherHrefs, type PageKey } from '@/lib/nav';
+interface Props { locale: Locale; page: PageKey }
+const { locale, page } = Astro.props;
+const hrefs = switcherHrefs(page);
+const NATIVE: Record<Locale, string> = { cs: 'Čeština', de: 'Deutsch', en: 'English' };
+const CODE: Record<Locale, string> = { cs: 'CZ', de: 'DE', en: 'EN' };
+---
+<div class="lang-sw" role="group" aria-label={t(locale).header.langAria}>
+  {LOCALES.map((l) => (
+    <a href={hrefs[l]} hreflang={l} lang={l} data-lang={l} aria-label={NATIVE[l]} aria-current={l === locale ? 'true' : undefined}>{CODE[l]}</a>
+  ))}
+</div>

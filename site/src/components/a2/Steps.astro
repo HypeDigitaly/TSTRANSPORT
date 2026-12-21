@@ -1,0 +1,33 @@
+---
+/** Jak pracujeme: roadmapa, čára se plní se scrollem (scripts/a2.ts). */
+import Img from '@/components/Img.astro';
+import { stepsImg, stepsPos } from '@/data/images';
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+const s = d.steps;
+---
+<section class="sec steps" id="postup" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker mono rv">{s.kicker}</p>
+      <div class="rv" style="--d:1"><h2 class="h2" id="steps-title">{s.title} <em>{s.titleEm}</em></h2></div>
+    </div>
+    <div class="route-tl" id="routeTl">
+      <span class="track" aria-hidden="true"><span class="pulse"></span></span>
+      <span class="vhead" aria-hidden="true"></span>
+      <ol class="route-grid">
+        {s.items.map((it, i) => (
+          <li class="stop rv" style={`--d:${i}`}>
+            <span class="stop-node" aria-hidden="true">{it.n}</span>
+            <figure><Img src={stepsImg[i]} alt={it.alt} preset="stop" style={stepsPos[i] ? `object-position:${stepsPos[i]}` : undefined} /></figure>
+            <p class="lbl mono">{s.stepLabel} {it.n} <span>/ {it.tag}</span></p>
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+/** Mapa stránek pro lidi (HTML) ve 3 jazycích. Pro vyhledávače je /sitemap.xml. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StructuredData from '@/components/StructuredData.astro';
+import SubHero from '../SubHero.astro';
+import Cta from '../Cta.astro';
+import { LOCALES, path, t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+const s = d.sitemapPage;
+const home = path('home', locale);
+const svc = path('services', locale);
+
+const pages = [
+  {
+    name: d.nav.home,
+    href: home,
+    text: d.meta.home.description,
+    sections: [
+      { name: d.nav.services, href: `${home}#sluzby` },
+      { name: d.nav.howWeWork, href: `${home}#postup` },
+      { name: d.nav.faq, href: `${home}#faq` },
+      { name: d.nav.contact, href: `${home}#kontakt` },
+    ],
+  },
+  {
+    name: d.nav.services,
+    href: svc,
+    text: d.meta.services.description,
+    sections: [
+      ...d.core.panes.map((x) => ({ name: x.title, href: `${svc}#${x.id}` })),
+      ...d.servicesPage.details.map((x) => ({ name: x.title, href: `${svc}#${x.id}` })),
+      { name: d.nav.howWeWork, href: `${svc}#postup` },
+      { name: d.nav.faq, href: `${svc}#faq` },
+      { name: d.nav.contact, href: `${svc}#kontakt` },
+    ],
+  },
+];
+const NATIVE: Record<Locale, string> = { cs: 'Čeština', de: 'Deutsch', en: 'English' };
+const breadcrumb = [
+  { name: d.nav.home, url: home },
+  { name: d.footer.sitemap, url: path('sitemap', locale) },
+];
+---
+<BaseLayout locale={locale} route="sitemap" title={d.meta.sitemap.title} description={d.meta.sitemap.description}>
+  <StructuredData slot="head" locale={locale} route="sitemap" breadcrumb={breadcrumb} />
+  <SubHero locale={locale} crumbs={[{ name: d.nav.home, href: home }, { name: s.label }]} title={s.title} text={s.text} />
+
+  <section class="sec" aria-labelledby="smap-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono rv">{s.pagesLabel}</p>
+        <div class="rv" style="--d:1"><h2 class="h2" id="smap-title">{s.pagesTitle}</h2></div>
+      </div>
+      <div class="smap">
+        {pages.map((p) => (
+          <div class="smap-item rv">
+            <h3><a href={p.href}>{p.name}</a></h3>
+            <div>
+              <p>{p.text}</p>
+              <ul class="xidx" aria-label={`${s.sectionsAria}: ${p.name}`}>
+                {p.sections.map((x) => <li><a href={x.href}>{x.name}</a></li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+        <div class="smap-item rv">
+          <h3>{s.languagesLabel}</h3>
+          <ul class="xidx">
+            {LOCALES.map((l) => <li><a href={path('home', l)} hreflang={l} lang={l}>{NATIVE[l]}</a></li>)}
+          </ul>
+        </div>
+        <div class="smap-item rv">
+          <h3>{s.xmlLabel}</h3>
+          <div>
+            <p>{s.xmlText}</p>
+            <ul class="xidx"><li><a href="/sitemap.xml">sitemap.xml</a></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Cta locale={locale} />
+</BaseLayout>

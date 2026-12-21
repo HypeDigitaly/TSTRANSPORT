@@ -1,0 +1,21 @@
+---
+/** Glóbus (cobe, WebGL) – vykreslí scripts/globe.ts, jen když je sekce blízko obrazovky. */
+import { t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const g = t(locale).globe;
+---
+<section class="sec lang" id="jazyky" aria-labelledby="lang-title">
+  <div class="wrap">
+    <div class="lang-head rv">
+      <p class="kicker mono">{g.kicker}</p>
+      <h2 class="h2" id="lang-title">{g.title} <span class="l2">{g.titleL2}</span></h2>
+      <p class="lead">{g.lead}</p>
+    </div>
+    <div class="globe-stage" aria-hidden="true">
+      <span class="globe-tag globe-tag--l mono"><span class="dot"></span>{g.tagL[0]} <b>{g.tagL[1]}</b></span>
+      <span class="globe-tag globe-tag--r mono">{g.tagR[0]} <b>{g.tagR[1]}</b></span>
+      <canvas id="globe" width="920" height="920"></canvas>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+---
+/** Hlavička A2 (fixed) + mobilní menu. */
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import { logoImg } from '@/data/images';
+import { company } from '@/data/site';
+import { t, type Locale } from '@/i18n/utils';
+import { navLinks, type PageKey } from '@/lib/nav';
+import { getImage } from 'astro:assets';
+interface Props { locale: Locale; page: PageKey }
+const { locale, page } = Astro.props;
+const d = t(locale);
+const nav = navLinks(locale, page);
+const logo = await getImage({ src: logoImg, width: 96, height: 96, format: 'webp' });
+---
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href={nav.logoHref} aria-label={nav.logoAria}>
+      <img src={logo.src} width="46" height="46" alt={d.logoAlt} />
+      <span class="brand-txt"><span class="brand-name">TS TRANSPORT</span><span class="brand-sub">{d.brand.sub}</span></span>
+    </a>
+    <nav class="nav" aria-label={d.nav.mainAria}>
+      <ul>
+        {nav.main.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr-cta">
+      <LangSwitch locale={locale} page={page} />
+      <a class="btn btn--signal btn--sm" href={nav.contactHref} aria-label={d.header.contactAria}>{d.nav.contact}<Icon name="down" /></a>
+      <a class="hdr-phone" href={nav.contactHref} aria-label={d.header.contactAria}><Icon name="down" /></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label={d.header.menuOpen} data-open={d.header.menuOpen} data-close={d.header.menuClose}><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <nav aria-label={d.nav.mobileAria}>
+    <ol>
+      {nav.main.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+    </ol>
+  </nav>
+  <div class="mnav-foot">
+    <LangSwitch locale={locale} page={page} />
+    <a class="btn btn--signal" href={nav.contactHref}>{d.nav.contact}<Icon name="down" /></a>
+    <a class="btn btn--ghost" href={`mailto:${company.email}`}><Icon name="mail" />{company.email}</a>
+    <p class="mono">{d.header.mnavNote}</p>
+  </div>
+</div>

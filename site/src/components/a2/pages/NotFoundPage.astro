@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SubHero from '../SubHero.astro';
+import Icon from '../Icon.astro';
+import Cta from '../Cta.astro';
+import { heroPoster } from '@/data/images';
+import { path, t, type Locale } from '@/i18n/utils';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const d = t(locale);
+const n = d.notFound;
+---
+<BaseLayout locale={locale} route="notFound" title={d.meta.notFound.title} description={d.meta.notFound.description} noindex>
+  <SubHero locale={locale} kicker={n.label} title={n.title} text={n.text} img={heroPoster}>
+    <div class="sub-ctas ld" style="--i:3">
+      <a class="btn btn--signal" href={path('home', locale)}>{n.home}<Icon name="right" /></a>
+      <a class="btn btn--ghost" href={path('services', locale)}>{n.services}<Icon name="right" /></a>
+    </div>
+  </SubHero>
+  <Cta locale={locale} />
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
-import interLatin from '@/assets/fonts/inter-latin-wght-normal.woff2?url';
+import archivoLatin from '@/assets/fonts/archivo-latin-wdth-normal.woff2?url';
+import archivoLatinExt from '@/assets/fonts/archivo-latin-ext-wdth-normal.woff2?url';
 import { getAlternates, LOCALES, t, type Locale, type RouteKey } from '@/i18n/utils';
 import { company } from '@/data/site';
 
@@ -36,7 +37,8 @@ const verify = {
   : <><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /><link rel="canonical" href={canonical} /></>}
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
-<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+{locale !== 'en' && <link rel="preload" href={archivoLatinExt} as="font" type="font/woff2" crossorigin />}
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={company.brand} />

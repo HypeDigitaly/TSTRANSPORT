@@ -1,36 +1,37 @@
 ---
-import '@/styles/global.css';
+/** Rámec každé stránky v designu A2 „řídící centrum“: hlavička + mobilní menu, obsah, patička. */
+import '@/styles/a2.css';
 import BaseHead from '@/components/BaseHead.astro';
 import Analytics from '@/components/Analytics.astro';
-import StickyHeader from '@/components/StickyHeader.astro';
-import MobileMenu from '@/components/MobileMenu.astro';
+import Header from '@/components/a2/Header.astro';
+import Footer from '@/components/a2/Footer.astro';
 import { t, type Locale, type RouteKey } from '@/i18n/utils';
 import type { PageKey } from '@/lib/nav';
 
 interface Props { locale: Locale; route: RouteKey; title: string; description: string; noindex?: boolean }
 const { locale, route, title, description, noindex } = Astro.props;
 const page = route as PageKey;
+const d = t(locale);
 ---
 <!doctype html>
-<html lang={t(locale).htmlLang}>
+<html lang={d.htmlLang}>
   <head>
     <BaseHead locale={locale} route={route} title={title} description={description} noindex={noindex} />
     <slot name="head" />
-    {/* Postupné zobrazování: skrýt prvky ještě před vykreslením. Pojistka: když se motion.ts do 3 s nespustí, ukázat vše. */}
-    <script is:inline>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('rv');setTimeout(function(){if(!window.__rv)d.classList.remove('rv')},3000)})(document.documentElement)</script>
+    {/* Animace jen s JS. Pojistka: když se a2.ts do 3 s nespustí, ukázat vše. */}
+    <script is:inline>(function(d){d.classList.add('js');setTimeout(function(){if(!window.__a2)d.classList.remove('js')},3000)})(document.documentElement)</script>
   </head>
   <body>
-    <StickyHeader locale={locale} page={page} />
-    <div class="page">
+    <a class="skip" href="#main">{d.skip}</a>
+    <Header locale={locale} page={page} />
+    <main id="main">
       <slot />
-    </div>
-    <MobileMenu locale={locale} page={page} />
+    </main>
+    <Footer locale={locale} page={page} />
     <Analytics />
     <script>
-      import '@/scripts/motion';
-      import '@/scripts/hover';
-      import '@/scripts/parallax';
-      import '@/scripts/aura';
+      import '@/scripts/a2';
+      import '@/scripts/globe';
       import '@/scripts/lang-swap';
     </script>
   </body>

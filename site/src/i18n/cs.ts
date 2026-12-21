@@ -1,6 +1,6 @@
 /**
- * Čeština (výchozí jazyk). Texty DOSLOVA z finálního designu
- * (Designs/TS-Transport-final.dc.html a TS-Transport-final-Sluzby.dc.html).
+ * Čeština (výchozí jazyk). Texty z finálního designu A2 „řídící centrum“ (Designs/v2/A2-zhustena.html)
+ * a SEO analýzy (Designs/v2/SEO-analyza.md): dispečink, logistika a administrativa v nadpisech.
  * de.ts a en.ts musí mít přesně stejnou strukturu (typ Dict).
  */
 const cs = {
@@ -10,18 +10,19 @@ const cs = {
 
   meta: {
     home: {
-      title: 'Stěhování a přeprava Teplice, nonstop 24/7 | TS Transport',
+      title: 'Dispečink, logistika a administrativa Teplice | TS Transport',
       description:
-        'Stěhování bytů i firem, přeprava po Česku i do Německa, balení, skladování a dovoz vozidel. TS Transport Teplice – volejte nonstop 608 764 854.',
+        'Dispečerské služby, logistika a administrativa pro firmy a dopravce. Plánování tras, koordinace řidičů, fakturace a překlady čeština ↔ němčina. Teplice, nonstop 24/7.',
     },
     services: {
-      title: 'Přeprava, stěhování, skladování a dovoz aut | TS Transport',
+      title: 'Dispečerské služby, logistika a administrativa | TS Transport',
       description:
-        'Pozemní, námořní i letecká přeprava, stěhování domácností a firem, balení, skladování na míru a import / export vozidel. TS Transport Teplice, 24/7.',
+        'Dispečink a plánování tras, koordinace řidičů, administrativa, fakturace, překlady a tlumočení čeština ↔ němčina. K tomu přeprava, stěhování, skladování a dovoz vozidel.',
     },
     sitemap: {
       title: 'Mapa stránek | TS Transport',
-      description: 'Přehled všech stránek a sekcí webu TS Transport: přeprava, stěhování, balení, skladování a import / export vozidel – česky, německy i anglicky.',
+      description:
+        'Přehled všech stránek a sekcí webu TS Transport: dispečink, logistika, administrativa, překlady a doplňkové služby – česky, německy i anglicky.',
     },
     notFound: {
       title: 'Stránka nenalezena (404) | TS Transport',
@@ -29,164 +30,192 @@ const cs = {
     },
   },
 
-  /** Telefon tak, jak se zobrazuje v hero headeru a v CTA. CZ lokálně, DE/EN mezinárodně. */
-  phone: {
-    header: '24/7 · 608 764 854',
-    cta: '608 764 854',
-    footer: '+420 608 764 854',
+  skip: 'Přeskočit na obsah',
+  logoAlt: 'Logo T&S Transport s.r.o.',
+  brand: {
+    sub: 'Dispečink · CZ ↔ DE',
+    footerSub: 'Dispečink · Administrativa · Překlady',
   },
-  /** Štítek jazyka podpory u telefonu. V češtině se nezobrazuje. */
-  supportLang: '',
-
-  logoAlt: 'T&S Transport s.r.o.',
+  /** Telefon, jak ho čtou zákazníci v dané zemi */
+  phoneDisplay: '608 764 854',
 
   nav: {
     home: 'Úvod',
     services: 'Služby',
     howWeWork: 'Jak pracujeme',
-    faq: 'Dotazy',
+    faq: 'FAQ',
     contact: 'Kontakt',
+    mainAria: 'Hlavní navigace',
+    mobileAria: 'Mobilní navigace',
   },
 
   header: {
-    logoAriaHome: 'TS Transport — úvod',
-    logoAriaOther: 'TS Transport — úvodní stránka',
-    mainNavAria: 'Hlavní navigace',
-    cta: 'Kontaktujte nás',
-    call: 'Zavolat',
+    logoAriaHome: 'TS Transport – úvod',
+    logoAriaOther: 'TS Transport – na úvodní stránku',
+    contactAria: 'Přejít na kontakt',
     menuOpen: 'Otevřít menu',
     menuClose: 'Zavřít menu',
-    menuTitle: 'Menu',
-    langSwitcherAria: 'Vybrat jazyk',
+    langAria: 'Jazyk webu',
+    mnavNote: 'Nonstop dispečink · Teplice',
   },
 
-  /** Sdílené popisky tlačítek */
-  actions: {
-    call: 'Zavolat',
-    callNonstop: 'Zavolat 24/7',
-    writeEmail: 'Napsat e-mail',
-    moreAboutService: 'Více o službě',
-    ourServices: 'Naše služby',
+  hero: {
+    eyebrow: ['T&S Transport', 'Teplice', 'CZ ↔ DE'],
+    lines: ['Dispečink, logistika', 'a administrativa.'],
+    accent: 'Nonstop 24/7.',
+    sub: 'Plánujeme trasy, řídíme řidiče a vyřizujeme doklady i komunikaci s partnery v Německu. Všechno na jednom telefonu.',
+    ctaPrimary: 'Nezávazně poptat',
+    ctaSecondary: 'Naše služby',
+    telemetry: {
+      opsK: 'Provoz',
+      opsV: 'Nonstop 24/7',
+      langK: 'Jazyky',
+      langV: 'Čeština ↔ Němčina',
+      seatK: 'Sídlo',
+      seatV: 'Teplice, CZ',
+      phoneK: 'Dispečink',
+    },
   },
 
-  /** Pět služeb – sdílené ID, názvy a podpisy (Úvod) */
-  services: [
-    {
-      id: 'preprava',
-      n: '01',
-      title: 'Přeprava a doručování',
-      line: 'Lokální i mezinárodní přeprava zásilek. Většinou doručujeme do 1–2 pracovních dnů.',
-      alt: 'Bílá dodávka na silnici v krajině',
-    },
-    {
-      id: 'stehovani',
-      n: '02',
-      title: 'Stěhování',
-      line: 'Domácnosti, firmy i kanceláře – od pečlivého zabalení až po přepravu na nové místo.',
-      alt: 'Stěhováci nesou pohovku do bytu',
-    },
-    {
-      id: 'baleni',
-      n: '03',
-      title: 'Balení a rozbalování',
-      line: 'Vaše věci pečlivě zabalíme a zabezpečíme, aby byly během přepravy chráněny – a na místě je i rozbalíme.',
-      alt: 'Stěhováci balí vybavení kanceláře',
-    },
-    {
-      id: 'skladovani',
-      n: '04',
-      title: 'Skladování a logistika',
-      line: 'Krátkodobé i dlouhodobé skladování s moderním zabezpečením, kompletace a příprava zásilek.',
-      alt: 'Moderní sklad s vysokými regály',
-    },
-    {
-      id: 'vozidla',
-      n: '05',
-      title: 'Import / export vozidel',
-      line: 'Od osobních vozů po těžké nákladní – celní předpisy i lodní dopravu vyřídíme za vás.',
-      alt: 'Auta najíždějí na loď v přístavu',
-    },
-  ],
-
-  home: {
-    hero: {
-      eyebrow: 'Doprava bez hranic',
-      title: 'Vaše zásilky v nejlepších rukou. Přesně, rychle, bezpečně.',
-      videoAlt: 'Dodávky a kamiony TS Transport v denním provozu',
-    },
-    statement: {
-      label: 'Pozemní · námořní · letecká přeprava',
-      lead: 'Rychle a spolehlivě.',
-      rest: 'V Česku i po celém světě.',
-      text: 'Přepravu i stěhování přizpůsobíme vašim potřebám – ať jde o pár kilometrů, nebo o druhý konec světa.',
-    },
-    /** „Služba 01 / 05“ */
-    serviceCounter: 'Služba',
-    /** Sekce Služby pod hero: vrstvené karty (ServicesStack.astro) */
-    servicesStack: {
-      title: 'Kompletní logistika pod jednou střechou.',
-      listAria: 'Přehled služeb',
-    },
-    steps: {
-      label: 'Jak pracujeme',
-      title: 'Čtyři kroky od telefonátu ke dveřím',
-      items: [
-        { n: '01', title: 'Kontakt zákazníkem', text: 'Spojte se s námi a zjistěte, jak vám můžeme pomoci.', alt: 'Dispečer s headsetem' },
-        { n: '02', title: 'Rezervace přepravy', text: 'Jednoduché a rychlé rezervace, přesně na míru vašim potřebám.', alt: 'Koordinátor s tabletem u kamionu' },
-        { n: '03', title: 'Zabalení', text: 'Profesionální balení vašich cenností s pečlivostí, kterou si zaslouží.', alt: 'Tým balí krabice' },
-        { n: '04', title: 'Přeprava / Doručení', text: 'Bezpečně a efektivně – od dveří ke dveřím.', alt: 'Předání krabice rodině u domu' },
-      ],
-    },
-    feats: {
-      title: 'Víc než doprava. Profesionální partner pro bezstarostnou spolupráci.',
-      items: [
-        { title: 'Vlastní vozový park', text: 'Nákladní vozy a speciální vozidla, pravidelně kontrolovaná a udržovaná.', alt: 'Řada bílých dodávek a kamionů na dvoře' },
-        { title: 'Sledování zásilek', text: 'Moderní sledování zásilek a inovativní technologie.', alt: 'Skenování balíku na pásu' },
-        { title: 'Pojištění a péče', text: 'Pojištění pro případné škody či ztráty, abyste měli klid.', alt: 'Upevnění zabalené matrace v dodávce' },
-        { title: 'Ekologie', text: 'Dbáme na ekologickou udržitelnost a šetrná řešení.', alt: 'Elektrická dodávka u nabíječky' },
-        { title: 'Nonstop 24/7', text: 'Jsme k zastižení ve dne i v noci – zavolejte kdykoli.', alt: 'Usměvavý řidič v kabině dodávky' },
-        { title: 'Individuální přístup', text: 'Každé zakázce přizpůsobíme řešení – pro firmy i domácnosti.', alt: 'Podání ruky ve skladu' },
-      ],
-    },
-    reviews: {
-      label: 'Recenze našich spokojených klientů',
-      title: 'Věříme v tvrdou práci a nešetříme úsilím. Majetek klientů přepravujeme bezpečně a s respektem.',
-      items: [
-        {
-          quote:
-            '„TS Transport překonal naše očekávání! Jsou rychlí, profesionální a velmi pozorní ke každému detailu. Stěhování bylo bez stresu a komunikace s týmem byla naprosto skvělá.“',
-          author: 'Jan Novák · Praha',
-        },
-        {
-          quote:
-            '„Nemohu si představit lepší stěhovací zážitek! TS Transport nám pomohl s mezinárodním stěhováním. Šetrně zabalili a přepravili naše cennosti a zajistili hladký průběh celého procesu.“',
-          author: 'Lukas Müller · Leipzig',
-        },
-      ],
-      note: 'Recenze jsme obdrželi přímo od našich zákazníků, jejich pravost neověřujeme.',
-    },
-    faq: [
-      { q: 'Kolik stojí přeprava / stěhování?', a: 'Cena závisí na vzdálenosti, množství a velikosti přepravovaných položek a dalších faktorech. Pro přesnou nabídku nás kontaktujte s detaily vašeho stěhování.' },
-      { q: 'Jaký užíváte systém přepravy?', a: 'Kombinaci pozemní, námořní a letecké přepravy. Volba závisí na vašich potřebách, termínech a destinaci.' },
-      { q: 'Nabízíte také balicí služby?', a: 'Ano. Náš tým pečlivě zabalí vaše věci a zabezpečí je tak, aby byly během stěhování chráněny.' },
-      { q: 'Za jak dlouho mi dorazí balíček?', a: 'Záleží na vzdálenosti a zvolené službě. Většinou však doručujeme do 1–2 pracovních dnů.' },
-      { q: 'Máte i vlastní vozový park?', a: 'Ano – nákladní vozy i speciální vozidla, pravidelně kontrolovaná a udržovaná pro bezpečnou a spolehlivou přepravu.' },
+  core: {
+    kicker: 'Služby',
+    title: 'Dispečink a logistika.',
+    titleEm: 'Administrativa a překlady.',
+    tag: 'Hlavní služba',
+    panes: [
+      {
+        id: 'dispecink',
+        no: '01',
+        badge: 'Nonstop',
+        title: 'Dispečerské služby a logistika',
+        text: 'Naše společnost se specializuje na dispečerské služby, plánování a optimalizaci přepravních tras, koordinaci řidičů a efektivní řízení každodenních logistických procesů.',
+        more: [
+          'Převezmeme dispečink za vás: plánujeme trasy a termíny, rozdělujeme zakázky mezi řidiče a vozidla a průběžně hlídáme, kde se zásilka nachází. Když se něco změní, řešíme to hned a dáme vám vědět.',
+          'Dispečink běží nonstop, ve dne i v noci, o víkendech i svátcích. Řidiči i zákazníci mají jedno číslo, na kterém se vždy někdo ozve.',
+        ],
+        ticks: [
+          { n: '24/7', b: 'Nonstop', t: ' ve dne i v noci' },
+          { n: 'GPS', b: 'Sledování zásilek', t: ' v reálném čase' },
+          { n: 'FLT', b: 'Vlastní vozový park', t: ', pravidelně kontrolovaný' },
+        ],
+        cta: 'Poptat dispečink',
+        alt: 'Dispečer se sluchátky u tří monitorů s mapou Evropy, trasou a stavem vozidel',
+        live: 'Dispečink online',
+      },
+      {
+        id: 'administrativa',
+        no: '02',
+        badge: 'CZ ↔ DE',
+        title: 'Administrativa, překlady a tlumočení',
+        text: 'Překladatelské a tlumočnické služby, zajištění administrativy a podpora komunikace pro české i zahraniční společnosti.',
+        more: [
+          'Vyřídíme dokumenty, smlouvy, hlášení a evidenci. Zpracujeme a zkontrolujeme faktury a připravíme přehledy, abyste měli čísla pod kontrolou.',
+          'Překládáme a tlumočíme mezi češtinou a němčinou, další jazyky po domluvě. Pomůžeme s komunikací s úřady, partnery i zákazníky v Německu.',
+        ],
+        ticks: [
+          { n: 'CZ↔DE', b: 'Překlady a tlumočení', t: ', další jazyky po domluvě' },
+          { n: 'DOC', b: 'Dokumenty', t: ', smlouvy, hlášení a evidence' },
+          { n: 'FAK', b: 'Fakturace', t: ': zpracování, kontrola, reporting' },
+        ],
+        cta: 'Poptat překlad či administrativu',
+        alt: 'Šanony s popisky Dispečerské služby, Logistická koordinace, Překlady a tlumočení, Administrativa, Fakturace a Podpora pro firmy vedle notebooku s logem T&S Transport a knih s nápisem CZ ↔ DE',
+        live: '',
+      },
     ],
+    extrasTitle: 'Doplňkové logistické služby',
+    extras: [
+      { id: 'preprava', title: 'Přeprava', text: 'Lokálně i do zahraničí, většinou do 1–2 dnů.', alt: 'Přeprava a doručování zásilek' },
+      { id: 'stehovani', title: 'Stěhování', text: 'Domácnosti, firmy i kanceláře.', alt: 'Stěhování domácnosti' },
+      { id: 'baleni', title: 'Balení', text: 'Zabalíme a zabezpečíme na cestu.', alt: 'Pečlivé balení věcí před přepravou' },
+      { id: 'skladovani', title: 'Skladování', text: 'Krátkodobě i dlouhodobě, s kompletací zásilek.', alt: 'Skladování a logistika ve skladu' },
+      { id: 'vozidla', title: 'Import / export vozidel', text: 'Včetně celních předpisů a lodní dopravy.', alt: 'Import a export vozidel' },
+    ],
+    detailLink: 'Více o službě',
+  },
+
+  globe: {
+    kicker: 'Dispečink Teplice → Evropa',
+    title: 'Dispečink a logistika po celé Evropě.',
+    titleL2: 'Administrativa česky i německy.',
+    lead: 'Z dispečinku v Teplicích řídíme řidiče na trasách po Evropě. Administrativu, fakturaci i překlady pro partnery v Česku a Německu vyřídíme za vás.',
+    tagL: ['Dispečink', 'Teplice'],
+    tagR: ['Administrativa', 'CZ ↔ DE'],
+  },
+
+  steps: {
+    kicker: 'Jak pracujeme',
+    title: 'Jak funguje dispečink:',
+    titleEm: 'od poptávky po doklady.',
+    stepLabel: 'Krok',
+    items: [
+      { n: '01', tag: 'Start', title: 'Poptávka', text: 'Zavoláte nebo napíšete, co potřebujete přepravit, naplánovat či vyřídit.', alt: 'Zákazník telefonuje s dispečinkem a zadává poptávku' },
+      { n: '02', tag: 'Plán', title: 'Plán trasy', text: 'Navrhneme optimální trasu, termíny a kapacity.', alt: 'Dispečer ukazuje na velké mapě Evropy plánovanou trasu' },
+      { n: '03', tag: 'Řízení', title: 'Koordinace', text: 'Dispečink řídí řidiče a vozidla a hlídá průběh v reálném čase.', alt: 'Koordinace řidičů a vozidel z dispečinku' },
+      { n: '04', tag: 'Cíl', title: 'Doručení a doklady', text: 'Zásilka je na místě, dokumenty, faktury a překlady vyřízené.', alt: 'Předání zásilky v cíli' },
+    ],
+  },
+
+  faq: {
+    kicker: 'Časté dotazy',
+    title: 'Časté dotazy k',
+    titleEm: 'dispečinku a administrativě.',
+    text: 'Nenašli jste odpověď? Dispečink je na telefonu nonstop.',
+    cta: 'Zeptat se dispečinku',
+    items: [
+      { q: 'Pro koho pracujete?', a: 'Pro dopravce, spediční a logistické firmy i další české a zahraniční společnosti, které potřebují dispečink, administrativu nebo komunikaci s partnery v Německu.' },
+      { q: 'Jak rychle se ozvete?', a: 'Dispečink je na telefonu nonstop, ve dne i v noci. Na e-maily odpovídáme co nejdřív.' },
+      { q: 'Jak vám pošlu dokumenty k překladu?', a: 'Stačí je poslat e-mailem na tstransport@post.cz. Ozveme se s termínem a cenou.' },
+      { q: 'Kolik to stojí?', a: 'Podle rozsahu. U přepravy a stěhování rozhoduje vzdálenost a množství věcí. Přesnou nabídku vám připravíme po krátkém hovoru.' },
+    ],
+  },
+
+  cta: {
+    kicker: 'Linka dispečinku · nonstop',
+    pre: 'Nonstop dispečink:',
+    text: 'Pro přesnou nabídku nám zavolejte nebo napište, co potřebujete naplánovat, přepravit či vyřídit.',
+    call: 'Zavolat dispečink',
+    mail: 'Napsat e-mail',
+  },
+
+  footer: {
+    about: 'Dispečerské služby, administrativa a překlady čeština ↔ němčina. Přeprava, stěhování a skladování jako doplňkové služby.',
+    contactTitle: 'Kontakt',
+    nonstop: 'nonstop',
+    companyTitle: 'Firemní údaje',
+    firmK: 'Firma',
+    icoK: 'IČO',
+    dicK: 'DIČ',
+    registryK: 'OR',
+    /** {file} se doplní z data/site.ts */
+    registry: 'Krajský soud v Ústí nad Labem, {file}',
+    navTitle: 'Navigace',
+    navAria: 'Navigace v patičce',
+    rights: 'Všechna práva vyhrazena',
+    sitemap: 'Mapa stránek',
+    backTop: 'TS Transport – zpět nahoru',
   },
 
   servicesPage: {
     hero: {
       breadcrumbAria: 'Drobečková navigace',
-      title: 'Komplexní logistické řešení',
-      text: 'Přeprava, stěhování, balení, skladování i import a export vozidel – s individuálním přístupem ke každému klientovi.',
-      alt: 'Kamion s nadrozměrným nákladem na dálnici',
+      kicker: 'Služby · Teplice · CZ ↔ DE',
+      title: 'Dispečerské služby, logistika',
+      titleEm: 'a administrativa.',
+      text: 'Dispečink, plánování tras a koordinace řidičů. Administrativa, fakturace, překlady a tlumočení mezi češtinou a němčinou. A k tomu přeprava, stěhování, balení, skladování a dovoz vozidel.',
+      alt: 'Dispečer u monitorů s mapou Evropy a plánovanými trasami',
     },
-    intro: {
-      label: 'TS Transport',
-      text: 'Jsme váš partner v oblasti komplexních logistických řešení: pozemní, námořní a letecká přeprava balíčků, profesionální stěhování, flexibilní skladování a moderní sledování zásilek. Zaměřujeme se na individuální přístup, ekologickou udržitelnost a inovativní technologie.',
-      indexAria: 'Přehled služeb',
+    main: {
+      kicker: 'Hlavní služby',
+      title: 'Dispečink a logistika.',
+      titleEm: 'Administrativa a překlady.',
     },
-    /** Detail služeb v pořadí 01–05 (ID stejná jako `services`) */
+    extras: {
+      kicker: 'Doplňkové služby',
+      title: 'Doplňkové logistické služby:',
+      titleEm: 'přeprava, stěhování, skladování.',
+      indexAria: 'Přehled doplňkových služeb',
+    },
+    /** Detail doplňkových služeb 01–05 (ID se nemění: vedou na ně přesměrování ze starého webu) */
     details: [
       {
         id: 'preprava',
@@ -261,50 +290,14 @@ const cs = {
         ],
       },
     ],
-    steps: {
-      label: 'Jak pracujeme',
-      title: 'Čtyři kroky od telefonátu ke dveřím',
-      items: [
-        { n: '01', title: 'Kontakt zákazníkem', text: 'Spojte se s námi a zjistěte, jak vám můžeme pomoci.' },
-        { n: '02', title: 'Rezervace přepravy', text: 'Jednoduché a rychlé rezervace, přesně na míru vašim potřebám.' },
-        { n: '03', title: 'Zabalení', text: 'Profesionální balení vašich cenností s pečlivostí, kterou si zaslouží.' },
-        { n: '04', title: 'Přeprava / Doručení', text: 'Bezpečně a efektivně – od dveří ke dveřím, bez zbytečných starostí.' },
-      ],
-    },
     faq: [
-      { q: 'Kolik stojí přeprava / stěhování?', a: 'Cena závisí na vzdálenosti, množství a velikosti přepravovaných položek a dalších faktorech. Pro přesnou nabídku nás kontaktujte s detaily vašeho stěhování.' },
-      { q: 'Jaký užíváte systém přepravy?', a: 'Kombinaci pozemní, námořní a letecké přepravy, abychom pro každou situaci poskytli nejefektivnější a nejrychlejší službu. Volba závisí na vašich potřebách, termínech a destinaci.' },
-      { q: 'Nabízíte také balicí služby?', a: 'Ano. Náš tým pečlivě zabalí vaše věci a zabezpečí je tak, aby byly během stěhování chráněny.' },
-      { q: 'Působíte i mezinárodně?', a: 'Ano, pracujeme i na mezinárodní úrovni. Pomůžeme vám s přepravou a stěhováním, ať se stěhujete po celém světě, nebo jen v rámci státu.' },
-      { q: 'Za jak dlouho mi dorazí balíček?', a: 'Záleží na vzdálenosti a zvolené službě. Většinou však doručujeme do 1–2 pracovních dnů.' },
-      { q: 'Máte i vlastní vozový park?', a: 'Ano – nákladní vozy i speciální vozidla pro různé stěhovací potřeby, pravidelně kontrolovaná a udržovaná.' },
+      { q: 'Co přesně dispečink zahrnuje?', a: 'Plánování a optimalizaci tras, rozdělení zakázek mezi řidiče a vozidla, sledování zásilek v reálném čase a řešení změn za jízdy. Dispečink běží nonstop.' },
+      { q: 'Můžete převzít administrativu celé firmy?', a: 'Ano, celou nebo jen část: dokumenty, smlouvy, hlášení, evidenci a fakturaci. Rozsah domluvíme podle toho, co potřebujete.' },
+      { q: 'Překládáte i jiné jazyky než němčinu?', a: 'Hlavní je čeština ↔ němčina. Další jazyky zajistíme po domluvě.' },
+      { q: 'Nabízíte také balicí služby?', a: 'Ano. Náš tým pečlivě zabalí vaše věci a zabezpečí je tak, aby byly během přepravy i stěhování chráněny.' },
+      { q: 'Za jak dlouho dorazí zásilka?', a: 'Záleží na vzdálenosti a zvolené službě. Většinou doručujeme do 1–2 pracovních dnů.' },
+      { q: 'Máte i vlastní vozový park?', a: 'Ano – nákladní vozy i speciální vozidla, pravidelně kontrolovaná a udržovaná.' },
     ],
-  },
-
-  faqSection: {
-    label: 'Často kladené dotazy',
-    title: 'Na co se nás ptáte',
-  },
-
-  cta: {
-    label: 'Volejte 24/7',
-    text: 'Pro přesnou nabídku nás kontaktujte s detaily vašeho stěhování nebo zásilky.',
-    alt: 'Kamion na dálnici za soumraku',
-  },
-
-  footer: {
-    hoursLabel: 'Otevírací doba',
-    hours: 'Nonstop 24/7',
-    seatLabel: 'Sídlo firmy',
-    phoneLabel: 'Telefon',
-    emailLabel: 'E-mail',
-    rights: 'Všechna práva vyhrazena',
-    claim: 'Vaše zásilky v nejlepších rukou',
-    /** {ico} a {file} se doplní z data/site.ts */
-    companyId: 'IČO {ico}',
-    registry: 'Zapsaná v obchodním rejstříku vedeném Krajským soudem v Ústí nad Labem, spisová značka {file}',
-    footerNavAria: 'Navigace v patičce',
-    sitemap: 'Mapa stránek',
   },
 
   notFound: {
@@ -329,7 +322,8 @@ const cs = {
 
   schema: {
     description:
-      'Lokální i mezinárodní přeprava, stěhování domácností a firem, balení, skladování a import / export vozidel. Teplice, nonstop 24/7.',
+      'Dispečerské služby, logistika a administrativa pro firmy a dopravce: plánování tras, koordinace řidičů, fakturace, překlady a tlumočení čeština ↔ němčina. Doplňkově přeprava, stěhování, skladování a import / export vozidel. Teplice, nonstop 24/7.',
+    catalog: 'Služby TS Transport',
   },
 };
 

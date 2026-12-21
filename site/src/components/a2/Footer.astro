@@ -1,0 +1,57 @@
+---
+import { logoImg } from '@/data/images';
+import { company } from '@/data/site';
+import { fill, path, t, type Locale } from '@/i18n/utils';
+import { navLinks, type PageKey } from '@/lib/nav';
+import { getImage } from 'astro:assets';
+interface Props { locale: Locale; page: PageKey }
+const { locale, page } = Astro.props;
+const d = t(locale);
+const f = d.footer;
+const nav = navLinks(locale, page);
+const a = company.address;
+const year = new Date().getFullYear();
+const logo = await getImage({ src: logoImg, width: 120, height: 120, format: 'webp' });
+---
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div>
+      <a class="brand" href={nav.logoHref} aria-label={f.backTop}>
+        <img src={logo.src} width="60" height="60" alt={d.logoAlt} loading="lazy" decoding="async" />
+        <span class="brand-txt"><span class="brand-name">TS TRANSPORT</span><span class="brand-sub">{d.brand.footerSub}</span></span>
+      </a>
+      <p class="ftr-about">{f.about}</p>
+    </div>
+    <div>
+      <h4 class="mono">{f.contactTitle}</h4>
+      <ul>
+        <li><a href={company.phoneTel}>{d.phoneDisplay}</a> · {f.nonstop}</li>
+        <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li><a href={company.mapUrl} rel="noopener" target="_blank">{a.street}, {a.postalCode} {a.city}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="mono">{f.companyTitle}</h4>
+      <dl class="dl">
+        <dt>{f.firmK}</dt><dd>{company.name}</dd>
+        <dt>{f.icoK}</dt><dd>{company.ico}</dd>
+        <dt>{f.dicK}</dt><dd>{company.dic}</dd>
+        <dt>{f.registryK}</dt><dd>{fill(f.registry, { file: company.registryFile })}</dd>
+      </dl>
+    </div>
+    <nav aria-label={f.navAria}>
+      <h4 class="mono">{f.navTitle}</h4>
+      <ul>
+        {nav.footer.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="#kontakt">{d.nav.contact}</a></li>
+        <li><a href={path('sitemap', locale)}>{f.sitemap}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ftr-bar">
+    <div class="wrap">
+      <span>© {year} {company.name}<span class="sep">·</span>{f.rights}</span>
+      <span class="mono">50.64° N · 13.82° E · {a.city}</span>
+    </div>
+  </div>
+</footer>

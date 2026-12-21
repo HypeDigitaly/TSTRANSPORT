@@ -7,10 +7,9 @@
  * Vše, co mezitím nastavily skripty (odkrytí při scrollu, sticky lišta, otevřené menu, parallax), zůstane.
  * Scroll zůstane na stejném místě, adresa se změní přes history.pushState.
  *
- * Přepínač (React ostrůvek) pošle `ts:switch-locale`; tento modul ho převezme (preventDefault).
+ * Přepínač (odkazy .lang-sw, viz a2.ts) pošle `ts:switch-locale`; tento modul ho převezme (preventDefault).
  * Když tu nic neběží nebo se výměna nepovede, načte se cílová stránka klasicky (bez #kotvy).
  */
-import { lenis } from './motion';
 import { LOCALES, ROUTES, type Locale } from '@/i18n/routes';
 
 interface SwitchDetail { code: Locale; href: string }
@@ -46,7 +45,7 @@ const localeOf = (path: string) => find(path)?.locale ?? null;
 /* ---------- 3cestné sloučení: živá stránka ← (stará verze → nová verze) ---------- */
 
 /** Do těchto podstromů se nesahá: skripty, video (zdroje přidává JS), React ostrůvky. */
-const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'VIDEO', 'ASTRO-ISLAND']);
+const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'VIDEO', 'CANVAS', 'ASTRO-ISLAND']);
 
 const sameShape = (a: NodeListOf<ChildNode>, b: NodeListOf<ChildNode>) =>
   a.length === b.length && Array.prototype.every.call(a, (n: Node, i: number) => n.nodeName === b[i].nodeName);
@@ -67,13 +66,12 @@ function syncAttrs(live: Element, o: Element, n: Element) {
   }
 }
 
-/** Nově vložené prvky rovnou ukázat (motion.ts o nich neví a jinak by zůstaly skryté). */
+/** Nově vložené prvky rovnou ukázat (a2.ts o nich neví a jinak by zůstaly skryté). */
 function revealNew(root: Node) {
   if (!(root instanceof Element)) return;
   const els = [root, ...root.querySelectorAll('*')];
   for (const el of els) {
-    if (el.matches('[data-reveal], [data-reveal-children] > *')) el.classList.add('is-in', 'rv-done');
-    el.removeAttribute('data-in');
+    if (el.matches('.rv')) el.classList.add('in');
   }
 }
 
@@ -120,7 +118,7 @@ function swapHead(n: Document) {
 function scrollAnchor(): Element | null {
   const x = window.innerWidth / 2;
   const y = window.innerHeight * 0.35;
-  let el = document.elementsFromPoint(x, y).find((e) => !e.closest('.sbar, .mmenu')) ?? null;
+  let el = document.elementsFromPoint(x, y).find((e) => !e.closest('.hdr, .mnav')) ?? null;
   if (!el || el === document.body || el === document.documentElement) return null;
   // Uvnitř sticky prvku (vrstvené karty) se jeho poloha na obrazovce se scrollem nemění → kotvit k rodiči.
   for (let a: Element | null = el; a && a !== document.body; a = a.parentElement) {
@@ -133,11 +131,9 @@ function scrollAnchor(): Element | null {
 function restoreScroll(anchor: Element | null, top0: number) {
   if (!anchor || !anchor.isConnected) return;
   const delta = anchor.getBoundingClientRect().top - top0;
-  lenis?.resize();
   if (Math.abs(delta) < 1) return;
   const y = window.scrollY + delta;
-  if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
-  else window.scrollTo({ top: y, behavior: 'instant' });
+  window.scrollTo({ top: y, behavior: 'instant' });
 }
 
 /* ---------- Přepnutí ---------- */
@@ -166,7 +162,7 @@ async function swapTo(path: string, push: boolean): Promise<void> {
   if (push) history.pushState({ tsLocale: code }, '', target);
 
   restoreScroll(anchor, top0);
-  // přepočet parallaxu / vrstvených karet pro nové délky textů
+  // přepočet roadmapy a glóbu pro nové délky textů
   window.dispatchEvent(new Event('resize'));
   document.dispatchEvent(new CustomEvent('ts:locale', { detail: { code } }));
 }
@@ -194,7 +190,7 @@ window.addEventListener('popstate', () => {
 
 // Přednačíst jazykové verze, jakmile se uživatel k přepínači přiblíží (myš, dotyk, klávesnice).
 const prefetch = (e: Event) => {
-  if (!(e.target instanceof Element) || !e.target.closest('[role="radiogroup"]')) return;
+  if (!(e.target instanceof Element) || !e.target.closest('.lang-sw')) return;
   load(currentPath);
   for (const route of Object.values(ROUTES)) {
     if (!Object.values(route).includes(currentPath)) continue;
